@@ -198,22 +198,15 @@ select {
   place-items: center;
 }
 
-.hero-art-full {
-  min-height: 0;
-  width: 100%;
-  place-items: center;
-}
-
-.hero-photo-full {
-  display: block;
-  width: min(100%, 560px);
-  height: auto;
-  aspect-ratio: 796 / 475;
-  border: 0;
-  border-radius: 0;
-  object-fit: contain;
-  box-shadow: none;
-  transform: none;
+.hero-photo {
+  width: min(100%, 460px);
+  aspect-ratio: 1 / 1;
+  border: 9px solid #fff6d6;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 24px 0 #d7771b25,
+    0 25px 55px #713c1d30;
 }
 
 .mango-rain {
@@ -626,6 +619,10 @@ select {
     min-height: 280px;
   }
 
+  .hero-photo {
+    max-width: 330px;
+  }
+
   .products {
     grid-template-columns: 1fr;
     max-width: 480px;
@@ -661,15 +658,6 @@ select {
 @media (max-width: 700px) {
   .melon-product-img {
     height: 270px;
-  }
-}
-
-@media (max-width: 900px) {
-  .hero-art-full {
-    min-height: 0;
-  }
-  .hero-photo-full {
-    width: min(100%, 560px);
   }
 }
 

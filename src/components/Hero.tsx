@@ -1,4 +1,4 @@
-import heroImg from '../assets/ref/ref-1.jpg';
+import heroImg from '../assets/ref/hero-widget.jpg';
 
 export function Hero() {
   const scrollToMenu = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -34,11 +34,11 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="hero-art hero-art-full">
+      <div className="hero-art">
         <img
-          className="hero-photo hero-photo-full"
+          className="hero-photo"
           src={heroImg}
-          alt="Mango Bar promotional artwork with mangoes and a mango juice stall"
+          alt="Mango Bar stall with fresh mangoes and mango drinks"
         />
       </div>
     </section>
