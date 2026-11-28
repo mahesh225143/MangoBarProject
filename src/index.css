@@ -100,12 +100,10 @@ select {
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 570px;
-  padding: 72px clamp(20px, 6vw, 90px) 72px;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 560px;
+  padding: 68px clamp(20px, 5vw, 72px);
+  display: flex;
   align-items: center;
-  gap: 28px;
   background-image:
     radial-gradient(ellipse at 78% 38%, rgba(255, 233, 129, 0.55) 0, transparent 40%),
     linear-gradient(135deg, rgba(255, 244, 178, 0.78), rgba(255, 200, 48, 0.62) 65%, rgba(255, 157, 36, 0.72)),
@@ -114,6 +112,16 @@ select {
   background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) auto;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
 }
 
 .hero:after {
@@ -205,12 +213,12 @@ select {
   min-height: 440px;
   display: grid;
   place-items: center;
-  padding: 24px 48px;
+  padding: 24px 64px 24px 52px;
 }
 
 .hero-widget-wrap {
   position: relative;
-  width: clamp(240px, 31vw, 425px);
+  width: clamp(250px, 29vw, 410px);
   display: grid;
   place-items: center;
 }
@@ -692,9 +700,12 @@ select {
 
 @media (max-width: 1120px) {
   .hero {
-    grid-template-columns: 1fr;
     padding-top: 52px;
     padding-bottom: 56px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
   }
 
   .hero-copy {
