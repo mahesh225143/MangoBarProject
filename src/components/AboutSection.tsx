@@ -2,7 +2,7 @@ import storyPhoto from '../assets/ref/ref-2.jpg';
 
 export function AboutSection() {
   return (
-    <section className="section bg-[#fffdf4]" id="story">
+    <section className="section story-section" id="story">
       <div className="story mx-auto max-w-[1300px]">
         <div>
           <span className="kicker">Our little mango philosophy</span>
