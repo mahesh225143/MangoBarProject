@@ -200,7 +200,7 @@ select {
 
 .hero-widget-wrap {
   position: relative;
-  width: min(100%, 440px);
+  width: min(100%, 380px);
   display: grid;
   place-items: center;
 }
@@ -220,23 +220,24 @@ select {
   position: absolute;
   background: #fff9df;
   color: var(--green);
-  padding: 13px 18px;
+  padding: 12px 17px;
   border-radius: 20px;
   font-weight: 1000;
   line-height: 1.25;
+  white-space: nowrap;
   box-shadow: var(--shadow);
   z-index: 3;
 }
 
 .tag-one {
-  left: -26px;
-  top: 12%;
+  right: calc(100% - 72px);
+  top: 4%;
   transform: rotate(-8deg);
 }
 
 .tag-two {
-  right: -24px;
-  bottom: 12%;
+  left: calc(100% - 74px);
+  bottom: 6%;
   transform: rotate(6deg);
   background: var(--green);
   color: white;
@@ -654,22 +655,25 @@ select {
 
   .hero-art {
     min-height: 280px;
+    padding: 26px 0;
   }
 
   .hero-widget-wrap {
-    max-width: 310px;
+    max-width: 250px;
   }
 
   .tag-one {
-    left: -8px;
-    top: 4%;
+    right: auto;
+    left: -34px;
+    top: -18px;
     padding: 9px 13px;
     font-size: 0.8rem;
   }
 
   .tag-two {
-    right: -8px;
-    bottom: 6%;
+    left: auto;
+    right: -34px;
+    bottom: -18px;
     padding: 9px 14px;
     font-size: 0.78rem;
   }
