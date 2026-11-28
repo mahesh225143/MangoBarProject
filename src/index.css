@@ -198,8 +198,15 @@ select {
   place-items: center;
 }
 
+.hero-widget-wrap {
+  position: relative;
+  width: min(100%, 440px);
+  display: grid;
+  place-items: center;
+}
+
 .hero-photo {
-  width: min(100%, 460px);
+  width: 100%;
   aspect-ratio: 1 / 1;
   border: 9px solid #fff6d6;
   border-radius: 50%;
@@ -207,6 +214,36 @@ select {
   box-shadow:
     0 24px 0 #d7771b25,
     0 25px 55px #713c1d30;
+}
+
+.float-tag {
+  position: absolute;
+  background: #fff9df;
+  color: var(--green);
+  padding: 13px 18px;
+  border-radius: 20px;
+  font-weight: 1000;
+  line-height: 1.25;
+  box-shadow: var(--shadow);
+  z-index: 3;
+}
+
+.tag-one {
+  left: -26px;
+  top: 12%;
+  transform: rotate(-8deg);
+}
+
+.tag-two {
+  right: -24px;
+  bottom: 12%;
+  transform: rotate(6deg);
+  background: var(--green);
+  color: white;
+  border-radius: 99px;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
 }
 
 .mango-rain {
@@ -619,8 +656,22 @@ select {
     min-height: 280px;
   }
 
-  .hero-photo {
-    max-width: 330px;
+  .hero-widget-wrap {
+    max-width: 310px;
+  }
+
+  .tag-one {
+    left: -8px;
+    top: 4%;
+    padding: 9px 13px;
+    font-size: 0.8rem;
+  }
+
+  .tag-two {
+    right: -8px;
+    bottom: 6%;
+    padding: 9px 14px;
+    font-size: 0.78rem;
   }
 
   .products {

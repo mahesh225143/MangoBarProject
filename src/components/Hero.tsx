@@ -32,11 +32,19 @@ export function Hero() {
       </div>
 
       <div className="hero-art">
-        <img
-          className="hero-photo"
-          src={heroImg}
-          alt="Mango Bar stall with fresh mangoes and mango drinks"
-        />
+        <div className="hero-widget-wrap">
+          <img
+            className="hero-photo"
+            src={heroImg}
+            alt="Mango Bar stall with fresh mangoes and mango drinks"
+          />
+          <div className="float-tag tag-one">
+            🥭 Mangoes on
+            <br />
+            your mind?
+          </div>
+          <div className="float-tag tag-two">REAL MANGO VIBES ✨</div>
+        </div>
       </div>
     </section>
   );
