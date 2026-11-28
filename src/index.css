@@ -1,35 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito", Arial, system-ui, sans-serif;
 
-  --color-mango-50: #fffbeb;
-  --color-mango-100: #fef3c7;
-  --color-mango-200: #fde68a;
-  --color-mango-300: #fcd34d;
-  --color-mango-400: #fbbf24;
-  --color-mango-500: #ffb800;
-  --color-mango-600: #f59e0b;
-
-  --color-tangerine-500: #ff7a00;
-  --color-tangerine-600: #ea580c;
-
-  --color-tropical-500: #16a34a;
-  --color-tropical-600: #15803d;
-  --color-tropical-50: #f0fdf4;
-
-  --color-cream-50: #fffdf5;
-  --color-cream-100: #fff8e1;
-  --color-espresso-900: #2a1a0a;
-  --color-espresso-700: #5c3d1e;
+  --color-mango-yellow: #ffc928;
+  --color-mango-gold: #ff9f0a;
+  --color-mango-orange: #f15a24;
+  --color-mango-green: #075b35;
+  --color-mango-forest: #064c2d;
+  --color-mango-deep: #063c26;
+  --color-mango-leaf: #13834c;
+  --color-mango-cream: #fff8df;
+  --color-mango-ink: #173b27;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #fffdf5;
-    color: #2a1a0a;
+    background-color: #fff8df;
+    color: #173b27;
   }
 
   h1,
@@ -40,20 +30,42 @@
   }
 }
 
+.hero-gradient {
+  background:
+    radial-gradient(ellipse at 80% 35%, #ffe981 0, transparent 34%),
+    linear-gradient(135deg, #fff2a5, #ffc52e 65%, #ff9d24);
+}
+
+.menu-gradient {
+  background: linear-gradient(#fff6d5, #ffefb7);
+}
+
+.card-shadow {
+  box-shadow: 0 14px 35px #6939001b;
+}
+
+.pill-shadow {
+  box-shadow: 0 6px 0 #003d2522;
+}
+
+.eyebrow-shadow {
+  box-shadow: 0 5px 0 #e99b1e35;
+}
+
 /* Custom mango rain keyframe animation (GPU-accelerated transform + opacity only) */
 @keyframes mangoFall {
   0% {
-    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    transform: translate3d(0, -110px, 0) rotate(0deg);
     opacity: 0;
   }
   12% {
-    opacity: 0.9;
+    opacity: 0.92;
   }
   85% {
     opacity: 0.85;
   }
   100% {
-    transform: translate3d(var(--mango-drift, 32px), 108vh, 0) rotate(var(--mango-spin, 140deg));
+    transform: translate3d(var(--mango-drift, 32px), 110vh, 0) rotate(var(--mango-spin, 340deg));
     opacity: 0;
   }
 }
@@ -62,26 +74,12 @@
   animation-name: mangoFall;
   animation-timing-function: cubic-bezier(0.35, 0.08, 0.6, 0.95);
   animation-fill-mode: forwards;
+  filter: drop-shadow(0 6px 5px #76400022);
   will-change: transform, opacity;
 }
 
-@keyframes gentleFloat {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(4deg);
-  }
-}
-
-.animate-gentle-float {
-  animation: gentleFloat 5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-mango-fall,
-  .animate-gentle-float {
+  .animate-mango-fall {
     animation: none !important;
   }
 }

@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { Hero } from '../components/Hero';
 import { MangoRain } from '../components/MangoRain';
+import { AboutSection } from '../components/AboutSection';
 import { ProductGrid } from '../components/ProductGrid';
 import { BulkOrderForm } from '../components/BulkOrderForm';
-import { AboutSection } from '../components/AboutSection';
 import { ContactSection } from '../components/ContactSection';
 
 export function Home() {
@@ -15,9 +15,9 @@ export function Home() {
     <>
       <MangoRain />
       <Hero />
+      <AboutSection />
       <ProductGrid />
       <BulkOrderForm />
-      <AboutSection />
       <ContactSection />
     </>
   );

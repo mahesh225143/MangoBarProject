@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Calendar, MessageCircle, PackageCheck, Phone, User } from 'lucide-react';
+import heroMangoSpreadImg from '../assets/hero-mango-spread.jpg';
 import { buildBulkOrderMessage, openWhatsApp } from '../utils/whatsapp';
 import { PRODUCTS } from '../data/products';
 
@@ -22,6 +22,15 @@ const INITIAL_VALUES: FormValues = {
   preferredDate: '',
   additionalMessage: '',
 };
+
+const EVENT_BADGES = ['🎂 Birthdays', '💍 Weddings', '🏢 Corporate', '🎉 Events'];
+
+const QUALITY_CARDS = [
+  { icon: '🥭', label: 'Farm-sourced mangoes' },
+  { icon: '✨', label: 'Hygienic preparation' },
+  { icon: '💛', label: 'Made with care' },
+  { icon: '📲', label: 'Easy WhatsApp ordering' },
+];
 
 function validatePhone(raw: string): boolean {
   const digits = raw.replace(/\D/g, '');
@@ -95,272 +104,284 @@ export function BulkOrderForm() {
 
   return (
     <section
-      id="bulk-orders"
-      className="scroll-mt-20 bg-gradient-to-b from-[#FFFDF5] via-[#FFF8E1] to-[#FFFDF5] py-16 sm:py-20"
+      id="bulk"
+      className="relative scroll-mt-20 overflow-hidden bg-[#075b35] px-5 py-16 text-white sm:px-10 lg:px-14 lg:py-20"
       aria-labelledby="bulk-order-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-[#FFB800]/35 bg-white shadow-xl shadow-[#FFB800]/10 lg:grid lg:grid-cols-12">
-          {/* Left Info Panel */}
-          <div className="flex flex-col justify-between bg-gradient-to-br from-[#FFB800] via-[#FF9900] to-[#FF7A00] p-8 text-[#2A1A0A] sm:p-10 lg:col-span-5">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#9A3412] uppercase">
-                <PackageCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Parties, Events &amp; Group Cravings
-              </span>
+      {/* Large subtle mango watermark */}
+      <span
+        className="pointer-events-none absolute -top-12 right-[2%] select-none text-[13rem] leading-none opacity-[0.13] rotate-[18deg] sm:text-[17rem]"
+        aria-hidden="true"
+      >
+        🥭
+      </span>
 
-              <h2
-                id="bulk-order-heading"
-                className="font-display mt-4 text-3xl font-bold tracking-tight sm:text-4xl"
-              >
-                Planning a Mango Party or Bulk Order?
-              </h2>
+      <div className="relative mx-auto max-w-[1200px]">
+        <div className="grid items-center gap-9 lg:grid-cols-[1.05fr_0.95fr]">
+          {/* Left Story & Celebration Visual */}
+          <div>
+            <p className="text-xs font-black tracking-[0.15em] text-[#ffcf2d] uppercase">
+              BIG PLANS? BIGGER MANGO ENERGY.
+            </p>
 
-              <p className="mt-4 text-sm leading-relaxed font-medium text-[#2A1A0A]/90 sm:text-base">
-                Hosting a house party, office treat, birthday, or summer get-together? Fill in
-                your event requirements and send your enquiry straight to our team on WhatsApp.
-              </p>
+            <h2
+              id="bulk-order-heading"
+              className="font-display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.02] font-black text-[#ffcf2d]"
+            >
+              GOT A MANGO-SIZED CELEBRATION? 🎉
+            </h2>
 
-              <ul className="mt-6 space-y-3 text-sm font-semibold">
-                <li className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2A1A0A] text-xs font-bold text-[#FFD43B]">
-                    1
-                  </span>
-                  Freshly prepared batch orders on your preferred date
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2A1A0A] text-xs font-bold text-[#FFD43B]">
-                    2
-                  </span>
-                  Mix &amp; match bowls, thick shakes, pulp, kulfi &amp; Melon Madness
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2A1A0A] text-xs font-bold text-[#FFD43B]">
-                    3
-                  </span>
-                  Instant WhatsApp chat with zero waiting on forms
-                </li>
-              </ul>
+            <p className="mt-4 max-w-xl text-base leading-relaxed font-semibold text-[#fff5ce]">
+              You bring the people. We&apos;ll bring the mango madness! Tell us about your
+              birthday, wedding, office party, or special event and we&apos;ll help you customise
+              your fresh mango menu.
+            </p>
+
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {EVENT_BADGES.map((badge) => (
+                <span
+                  key={badge}
+                  className="rounded-full border border-[#f1d26b] bg-[#fff0ae] px-4 py-2 text-xs font-black text-[#075b35] sm:text-sm"
+                >
+                  {badge}
+                </span>
+              ))}
             </div>
 
-            <div className="mt-8 rounded-2xl bg-[#2A1A0A]/10 p-4 text-xs font-semibold text-[#2A1A0A]">
-              Note: Enquiries are not stored in a database — submitting constructs your message
-              and opens WhatsApp so you can send it directly to MANGO BAR.
+            <div className="mt-6 overflow-hidden rounded-[22px] border-2 border-[#ffcf2d]/40 shadow-2xl">
+              <img
+                src={heroMangoSpreadImg}
+                alt="Freshly prepared Mango Bar bowls and thick mango shakes ready for parties and celebrations"
+                loading="lazy"
+                className="h-[220px] w-full object-cover sm:h-[250px]"
+              />
             </div>
           </div>
 
-          {/* Right Form Panel */}
-          <div className="p-8 sm:p-10 lg:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <div className="grid gap-5 sm:grid-cols-2">
-                {/* Customer Name */}
-                <div>
-                  <label
-                    htmlFor="bulk-customer-name"
-                    className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-[#2A1A0A]"
-                  >
-                    <User className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-                    Customer Name <span className="text-red-600">*</span>
-                  </label>
-                  <input
-                    id="bulk-customer-name"
-                    type="text"
-                    required
-                    value={values.customerName}
-                    onChange={(e) => handleChange('customerName', e.target.value)}
-                    placeholder="e.g., Aarav Sharma"
-                    aria-invalid={Boolean(errors.customerName)}
-                    className={`w-full rounded-xl border bg-[#FFFDF5] px-4 py-3 text-sm text-[#2A1A0A] placeholder:text-[#5C3D1E]/50 focus:ring-2 focus:outline-none ${
-                      errors.customerName
-                        ? 'border-red-500 focus:ring-red-200'
-                        : 'border-[#FFB800]/45 focus:border-[#FF7A00] focus:ring-[#FFB800]/30'
-                    }`}
-                  />
-                  {errors.customerName && (
-                    <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
-                      {errors.customerName}
-                    </p>
-                  )}
-                </div>
+          {/* Right Cream Quote Form Card */}
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="card-shadow grid gap-3.5 rounded-[24px] bg-[#fff9e5] p-6 text-[#173b27] sm:p-7"
+          >
+            <h3 className="font-display text-2xl font-black text-[#075b35]">
+              BUILD MY MANGO MENU
+            </h3>
 
-                {/* Phone Number */}
-                <div>
-                  <label
-                    htmlFor="bulk-phone"
-                    className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-[#2A1A0A]"
+            {/* Customer Name */}
+            <div>
+              <label
+                htmlFor="bulk-customer-name"
+                className="mb-1 block text-xs font-black tracking-wide text-[#075b35] uppercase"
+              >
+                Customer Name <span className="text-[#f15a24]">*</span>
+              </label>
+              <input
+                id="bulk-customer-name"
+                type="text"
+                required
+                value={values.customerName}
+                onChange={(e) => handleChange('customerName', e.target.value)}
+                placeholder="Your name"
+                aria-invalid={Boolean(errors.customerName)}
+                className={`w-full rounded-xl border bg-[#fffefa] px-3.5 py-2.5 text-sm font-semibold text-[#173b27] placeholder:text-[#526454]/60 focus:ring-2 focus:outline-none ${
+                  errors.customerName
+                    ? 'border-red-600 focus:ring-red-200'
+                    : 'border-[#e7d9a7] focus:border-[#075b35] focus:ring-[#ffc928]/40'
+                }`}
+              />
+              {errors.customerName && (
+                <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+                  {errors.customerName}
+                </p>
+              )}
+            </div>
+
+            {/* Phone Number */}
+            <div>
+              <label
+                htmlFor="bulk-phone"
+                className="mb-1 block text-xs font-black tracking-wide text-[#075b35] uppercase"
+              >
+                Phone Number <span className="text-[#f15a24]">*</span>
+              </label>
+              <input
+                id="bulk-phone"
+                type="tel"
+                required
+                value={values.phoneNumber}
+                onChange={(e) => handleChange('phoneNumber', e.target.value)}
+                placeholder="Your contact number (e.g., 9876543210)"
+                aria-invalid={Boolean(errors.phoneNumber)}
+                className={`w-full rounded-xl border bg-[#fffefa] px-3.5 py-2.5 text-sm font-semibold text-[#173b27] placeholder:text-[#526454]/60 focus:ring-2 focus:outline-none ${
+                  errors.phoneNumber
+                    ? 'border-red-600 focus:ring-red-200'
+                    : 'border-[#e7d9a7] focus:border-[#075b35] focus:ring-[#ffc928]/40'
+                }`}
+              />
+              {errors.phoneNumber && (
+                <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+                  {errors.phoneNumber}
+                </p>
+              )}
+            </div>
+
+            {/* Product / Requirement */}
+            <div>
+              <label
+                htmlFor="bulk-requirement"
+                className="mb-1 block text-xs font-black tracking-wide text-[#075b35] uppercase"
+              >
+                Product / Requirement <span className="text-[#f15a24]">*</span>
+              </label>
+              <input
+                id="bulk-requirement"
+                type="text"
+                required
+                value={values.requirement}
+                onChange={(e) => handleChange('requirement', e.target.value)}
+                placeholder="e.g., Mango Madness Bowl + Mango Thick Shake"
+                aria-invalid={Boolean(errors.requirement)}
+                className={`w-full rounded-xl border bg-[#fffefa] px-3.5 py-2.5 text-sm font-semibold text-[#173b27] placeholder:text-[#526454]/60 focus:ring-2 focus:outline-none ${
+                  errors.requirement
+                    ? 'border-red-600 focus:ring-red-200'
+                    : 'border-[#e7d9a7] focus:border-[#075b35] focus:ring-[#ffc928]/40'
+                }`}
+              />
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {PRODUCTS.map((product) => (
+                  <button
+                    key={product.id}
+                    type="button"
+                    onClick={() => handleChange('requirement', product.name)}
+                    className="cursor-pointer rounded-full border border-[#f1d26b] bg-[#fff0ae] px-2.5 py-1 text-[11px] font-black text-[#075b35] transition hover:bg-[#ffe48f]"
                   >
-                    <Phone className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-                    Phone Number <span className="text-red-600">*</span>
-                  </label>
-                  <input
-                    id="bulk-phone"
-                    type="tel"
-                    required
-                    value={values.phoneNumber}
-                    onChange={(e) => handleChange('phoneNumber', e.target.value)}
-                    placeholder="e.g., 9876543210"
-                    aria-invalid={Boolean(errors.phoneNumber)}
-                    className={`w-full rounded-xl border bg-[#FFFDF5] px-4 py-3 text-sm text-[#2A1A0A] placeholder:text-[#5C3D1E]/50 focus:ring-2 focus:outline-none ${
-                      errors.phoneNumber
-                        ? 'border-red-500 focus:ring-red-200'
-                        : 'border-[#FFB800]/45 focus:border-[#FF7A00] focus:ring-[#FFB800]/30'
-                    }`}
-                  />
-                  {errors.phoneNumber && (
-                    <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
-                      {errors.phoneNumber}
-                    </p>
-                  )}
-                </div>
+                    {product.name}
+                  </button>
+                ))}
               </div>
+              {errors.requirement && (
+                <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+                  {errors.requirement}
+                </p>
+              )}
+            </div>
 
-              {/* Product / Requirement */}
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              {/* Quantity */}
               <div>
                 <label
-                  htmlFor="bulk-requirement"
-                  className="mb-1.5 block text-sm font-bold text-[#2A1A0A]"
+                  htmlFor="bulk-quantity"
+                  className="mb-1 block text-xs font-black tracking-wide text-[#075b35] uppercase"
                 >
-                  Product / Requirement <span className="text-red-600">*</span>
+                  Quantity <span className="text-[#f15a24]">*</span>
                 </label>
                 <input
-                  id="bulk-requirement"
+                  id="bulk-quantity"
                   type="text"
                   required
-                  value={values.requirement}
-                  onChange={(e) => handleChange('requirement', e.target.value)}
-                  placeholder="e.g., Mango Madness Bowl + Mango Thick Shake combo"
-                  aria-invalid={Boolean(errors.requirement)}
-                  className={`w-full rounded-xl border bg-[#FFFDF5] px-4 py-3 text-sm text-[#2A1A0A] placeholder:text-[#5C3D1E]/50 focus:ring-2 focus:outline-none ${
-                    errors.requirement
-                      ? 'border-red-500 focus:ring-red-200'
-                      : 'border-[#FFB800]/45 focus:border-[#FF7A00] focus:ring-[#FFB800]/30'
+                  value={values.quantity}
+                  onChange={(e) => handleChange('quantity', e.target.value)}
+                  placeholder="e.g., 25 bowls"
+                  aria-invalid={Boolean(errors.quantity)}
+                  className={`w-full rounded-xl border bg-[#fffefa] px-3.5 py-2.5 text-sm font-semibold text-[#173b27] placeholder:text-[#526454]/60 focus:ring-2 focus:outline-none ${
+                    errors.quantity
+                      ? 'border-red-600 focus:ring-red-200'
+                      : 'border-[#e7d9a7] focus:border-[#075b35] focus:ring-[#ffc928]/40'
                   }`}
                 />
-                {/* Quick select chips */}
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {PRODUCTS.map((product) => (
-                    <button
-                      key={product.id}
-                      type="button"
-                      onClick={() => handleChange('requirement', product.name)}
-                      className="cursor-pointer rounded-full border border-[#FFB800]/40 bg-[#FFF8E1] px-2.5 py-1 text-[11px] font-semibold text-[#5C3D1E] transition hover:border-[#FF7A00] hover:bg-[#FFB800]/25"
-                    >
-                      {product.name}
-                    </button>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() => handleChange('requirement', 'Assorted Party Combo')}
-                    className="cursor-pointer rounded-full border border-[#16A34A]/40 bg-[#F0FDF4] px-2.5 py-1 text-[11px] font-semibold text-[#15803D] transition hover:bg-[#16A34A]/15"
-                  >
-                    Assorted Party Combo
-                  </button>
-                </div>
-                {errors.requirement && (
-                  <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
-                    {errors.requirement}
+                {errors.quantity && (
+                  <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+                    {errors.quantity}
                   </p>
                 )}
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                {/* Quantity */}
-                <div>
-                  <label
-                    htmlFor="bulk-quantity"
-                    className="mb-1.5 block text-sm font-bold text-[#2A1A0A]"
-                  >
-                    Quantity <span className="text-red-600">*</span>
-                  </label>
-                  <input
-                    id="bulk-quantity"
-                    type="text"
-                    required
-                    value={values.quantity}
-                    onChange={(e) => handleChange('quantity', e.target.value)}
-                    placeholder="e.g., 30 servings / 5 litres"
-                    aria-invalid={Boolean(errors.quantity)}
-                    className={`w-full rounded-xl border bg-[#FFFDF5] px-4 py-3 text-sm text-[#2A1A0A] placeholder:text-[#5C3D1E]/50 focus:ring-2 focus:outline-none ${
-                      errors.quantity
-                        ? 'border-red-500 focus:ring-red-200'
-                        : 'border-[#FFB800]/45 focus:border-[#FF7A00] focus:ring-[#FFB800]/30'
-                    }`}
-                  />
-                  {errors.quantity && (
-                    <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
-                      {errors.quantity}
-                    </p>
-                  )}
-                </div>
-
-                {/* Preferred Date */}
-                <div>
-                  <label
-                    htmlFor="bulk-date"
-                    className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-[#2A1A0A]"
-                  >
-                    <Calendar className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-                    Preferred Date <span className="text-red-600">*</span>
-                  </label>
-                  <input
-                    id="bulk-date"
-                    type="date"
-                    required
-                    min={todayIso}
-                    value={values.preferredDate}
-                    onChange={(e) => handleChange('preferredDate', e.target.value)}
-                    aria-invalid={Boolean(errors.preferredDate)}
-                    className={`w-full rounded-xl border bg-[#FFFDF5] px-4 py-3 text-sm text-[#2A1A0A] focus:ring-2 focus:outline-none ${
-                      errors.preferredDate
-                        ? 'border-red-500 focus:ring-red-200'
-                        : 'border-[#FFB800]/45 focus:border-[#FF7A00] focus:ring-[#FFB800]/30'
-                    }`}
-                  />
-                  {errors.preferredDate && (
-                    <p role="alert" className="mt-1.5 text-xs font-semibold text-red-600">
-                      {errors.preferredDate}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {/* Additional Message */}
+              {/* Preferred Date */}
               <div>
                 <label
-                  htmlFor="bulk-notes"
-                  className="mb-1.5 block text-sm font-bold text-[#2A1A0A]"
+                  htmlFor="bulk-date"
+                  className="mb-1 block text-xs font-black tracking-wide text-[#075b35] uppercase"
                 >
-                  Additional Message <span className="text-xs font-normal text-[#5C3D1E]">(Optional)</span>
+                  Preferred Date <span className="text-[#f15a24]">*</span>
                 </label>
-                <textarea
-                  id="bulk-notes"
-                  rows={3}
-                  value={values.additionalMessage}
-                  onChange={(e) => handleChange('additionalMessage', e.target.value)}
-                  placeholder="Any delivery timing, topping preferences, or event details..."
-                  className="w-full rounded-xl border border-[#FFB800]/45 bg-[#FFFDF5] px-4 py-3 text-sm text-[#2A1A0A] placeholder:text-[#5C3D1E]/50 focus:border-[#FF7A00] focus:ring-2 focus:ring-[#FFB800]/30 focus:outline-none"
+                <input
+                  id="bulk-date"
+                  type="date"
+                  required
+                  min={todayIso}
+                  value={values.preferredDate}
+                  onChange={(e) => handleChange('preferredDate', e.target.value)}
+                  aria-invalid={Boolean(errors.preferredDate)}
+                  className={`w-full rounded-xl border bg-[#fffefa] px-3.5 py-2.5 text-sm font-semibold text-[#173b27] focus:ring-2 focus:outline-none ${
+                    errors.preferredDate
+                      ? 'border-red-600 focus:ring-red-200'
+                      : 'border-[#e7d9a7] focus:border-[#075b35] focus:ring-[#ffc928]/40'
+                  }`}
                 />
+                {errors.preferredDate && (
+                  <p role="alert" className="mt-1 text-xs font-bold text-red-600">
+                    {errors.preferredDate}
+                  </p>
+                )}
               </div>
+            </div>
 
-              {submittedNotice && (
-                <div
-                  role="status"
-                  className="rounded-2xl border border-[#16A34A]/30 bg-[#F0FDF4] p-4 text-sm font-medium text-[#15803D]"
-                >
-                  WhatsApp has been opened with your bulk enquiry details! Please send the
-                  pre-filled message in WhatsApp so our team can review availability and reply.
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16A34A] px-6 py-4 text-sm font-extrabold tracking-wide text-white shadow-lg shadow-[#16A34A]/25 transition hover:bg-[#15803D] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A1A0A]"
+            {/* Additional Message */}
+            <div>
+              <label
+                htmlFor="bulk-notes"
+                className="mb-1 block text-xs font-black tracking-wide text-[#075b35] uppercase"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Send Bulk Enquiry on WhatsApp
-              </button>
-            </form>
-          </div>
+                Additional Message <span className="font-semibold text-[#526454] lowercase">(optional)</span>
+              </label>
+              <textarea
+                id="bulk-notes"
+                rows={3}
+                value={values.additionalMessage}
+                onChange={(e) => handleChange('additionalMessage', e.target.value)}
+                placeholder="Drinks, quantities or custom ideas..."
+                className="w-full rounded-xl border border-[#e7d9a7] bg-[#fffefa] px-3.5 py-2.5 text-sm font-semibold text-[#173b27] placeholder:text-[#526454]/60 focus:border-[#075b35] focus:ring-2 focus:ring-[#ffc928]/40 focus:outline-none"
+              />
+            </div>
+
+            {submittedNotice && (
+              <div
+                role="status"
+                className="rounded-xl border border-[#16a45c]/30 bg-[#f0fdf4] p-3 text-xs font-bold text-[#075b35]"
+              >
+                WhatsApp has been opened with your bulk enquiry details! Please send the
+                message in WhatsApp so our team can review availability and reply.
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="w-full cursor-pointer rounded-xl bg-[#f15a24] px-5 py-3.5 text-sm font-black tracking-wide text-white uppercase shadow-md transition hover:brightness-105 active:scale-[0.99]"
+            >
+              GET MY CUSTOM QUOTE ON WHATSAPP ↗
+            </button>
+
+            <small className="text-xs font-semibold text-[#526454]">
+              Your request opens in WhatsApp; enquiries are not stored in a database and no
+              order is sent until you press Send.
+            </small>
+          </form>
+        </div>
+
+        {/* 4-Card Quality Trust Strip matching reference (.quality) */}
+        <div className="mt-10 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+          {QUALITY_CARDS.map((card) => (
+            <div
+              key={card.label}
+              className="rounded-[18px] bg-[#fff5cb] p-5 text-center text-[#075b35] shadow-sm"
+            >
+              <div className="text-2xl" aria-hidden="true">
+                {card.icon}
+              </div>
+              <p className="mt-2 text-sm font-black">{card.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

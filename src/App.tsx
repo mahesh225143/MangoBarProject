@@ -34,7 +34,7 @@ export function App() {
       <CartProvider>
         <BrowserRouter>
           <ScrollHandler />
-          <div className="flex min-h-screen flex-col overflow-x-clip bg-[#FFFDF5] text-[#2A1A0A]">
+          <div className="flex min-h-screen flex-col overflow-x-clip bg-[#fff8df] text-[#173b27]">
             <Navbar />
             <main className="flex-1">
               <Routes>

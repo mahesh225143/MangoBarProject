@@ -6,7 +6,7 @@ import {
   MessageCircle,
   Minus,
   Plus,
-  ShoppingBag,
+  ShoppingCart,
   Trash2,
   X,
 } from 'lucide-react';
@@ -29,9 +29,7 @@ export function CartDrawer() {
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (items.length > 0) {
-      setCheckoutError(null);
-    }
+    if (items.length > 0) setCheckoutError(null);
   }, [items.length]);
 
   useEffect(() => {
@@ -47,46 +45,43 @@ export function CartDrawer() {
       setCheckoutError('Please add at least one Mango Bar treat before checking out.');
       return;
     }
-    const message = buildCartCheckoutMessage(items);
-    openWhatsApp(message);
+    openWhatsApp(buildCartCheckoutMessage(items));
   };
 
   return (
     <AnimatePresence>
       {isDrawerOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeDrawer}
-            className="fixed inset-0 z-50 bg-[#2A1A0A]/45 backdrop-blur-xs"
+            className="fixed inset-0 z-50 bg-[#063c26]/50 backdrop-blur-xs"
             aria-hidden="true"
           />
 
-          {/* Drawer Panel */}
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="fixed top-0 right-0 z-50 flex h-full w-full max-w-md flex-col bg-[#FFFDF5] shadow-2xl"
+            className="fixed top-0 right-0 z-50 flex h-full w-full max-w-md flex-col bg-[#fffdf4] shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Shopping Cart"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#FFB800]/25 bg-white px-5 py-4">
+            <div className="flex items-center justify-between border-b-2 border-[#f6d76d] bg-[#fff9ea] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF8E1] text-[#EA580C]">
-                  <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#075b35] text-white">
+                  <ShoppingCart className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="font-display text-lg font-bold text-[#2A1A0A]">
-                    Your Mango Cart
+                  <h2 className="font-display text-lg font-black text-[#075b35]">
+                    YOUR MANGO CART
                   </h2>
-                  <p className="text-xs font-medium text-[#5C3D1E]">
+                  <p className="text-xs font-bold text-[#526454]">
                     {totalItems} item{totalItems === 1 ? '' : 's'} selected
                   </p>
                 </div>
@@ -95,7 +90,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={closeDrawer}
-                className="cursor-pointer rounded-full p-2 text-[#5C3D1E] transition hover:bg-[#FFF8E1] hover:text-[#2A1A0A]"
+                className="cursor-pointer rounded-full p-2 text-[#075b35] transition hover:bg-[#fff0ae]"
                 aria-label="Close cart drawer"
               >
                 <X className="h-5 w-5" />
@@ -106,20 +101,20 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-5 py-4">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#FFF8E1] text-4xl shadow-inner">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#fff0ae] text-4xl">
                     🥭
                   </div>
-                  <h3 className="font-display mt-4 text-xl font-bold text-[#2A1A0A]">
+                  <h3 className="font-display mt-4 text-xl font-black text-[#075b35]">
                     Your cart is empty!
                   </h3>
-                  <p className="mt-2 max-w-xs text-sm text-[#5C3D1E]">
-                    Explore our fresh Mango Madness Bowls, Thick Shakes, Matka Kulfi, and Melon
-                    Madness.
+                  <p className="mt-2 max-w-xs text-sm font-semibold text-[#526454]">
+                    Explore our Mango Madness Bowl, Thick Shake, Pure Mango Pulp, Matka Kulfi,
+                    and Melon Madness.
                   </p>
                   <Link
                     to="/menu"
                     onClick={closeDrawer}
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FFB800] to-[#FF7A00] px-6 py-3 text-sm font-bold text-[#2A1A0A] shadow-md transition hover:brightness-105"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#075b35] px-6 py-3 text-sm font-black text-white shadow-md transition hover:bg-[#13834c]"
                   >
                     Explore Menu
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -136,7 +131,7 @@ export function CartDrawer() {
                     return (
                       <div
                         key={item.product.id}
-                        className="flex gap-3.5 rounded-2xl border border-[#FFB800]/25 bg-white p-3.5 shadow-xs"
+                        className="flex gap-3.5 rounded-2xl border border-[#f2e4b7] bg-white p-3.5 shadow-xs"
                       >
                         <img
                           src={item.product.image}
@@ -146,17 +141,17 @@ export function CartDrawer() {
                         <div className="flex flex-1 flex-col justify-between">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <h3 className="font-display text-sm font-bold text-[#2A1A0A]">
+                              <h3 className="font-display text-sm font-black text-[#075b35]">
                                 {item.product.name}
                               </h3>
-                              <p className="mt-0.5 text-xs font-semibold text-[#B45309]">
+                              <p className="mt-0.5 text-xs font-black text-[#f15a24]">
                                 {lineTotal}
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={() => removeFromCart(item.product.id)}
-                              className="cursor-pointer rounded-lg p-1 text-[#5C3D1E]/70 transition hover:bg-red-50 hover:text-red-600"
+                              className="cursor-pointer rounded-lg p-1 text-[#526454] transition hover:bg-red-50 hover:text-red-600"
                               aria-label={`Remove ${item.product.name} from cart`}
                             >
                               <Trash2 className="h-4 w-4" />
@@ -164,18 +159,18 @@ export function CartDrawer() {
                           </div>
 
                           <div className="mt-2 flex items-center justify-between">
-                            <div className="flex items-center rounded-full border border-[#FFB800]/40 bg-[#FFFDF5] p-0.5">
+                            <div className="flex items-center overflow-hidden rounded-lg border border-[#f1d26b] bg-[#fffdf4]">
                               <button
                                 type="button"
                                 onClick={() =>
                                   updateQuantity(item.product.id, item.quantity - 1)
                                 }
-                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#2A1A0A] hover:bg-[#FFB800]/25"
+                                className="flex h-7 w-7 cursor-pointer items-center justify-center bg-[#fff3c7] text-[#075b35] hover:bg-[#ffe48f]"
                                 aria-label={`Decrease ${item.product.name} quantity`}
                               >
                                 <Minus className="h-3 w-3" />
                               </button>
-                              <span className="min-w-6 text-center text-xs font-bold">
+                              <span className="min-w-6 text-center text-xs font-black text-[#075b35]">
                                 {item.quantity}
                               </span>
                               <button
@@ -183,7 +178,7 @@ export function CartDrawer() {
                                 onClick={() =>
                                   updateQuantity(item.product.id, item.quantity + 1)
                                 }
-                                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#2A1A0A] hover:bg-[#FFB800]/25"
+                                className="flex h-7 w-7 cursor-pointer items-center justify-center bg-[#fff3c7] text-[#075b35] hover:bg-[#ffe48f]"
                                 aria-label={`Increase ${item.product.name} quantity`}
                               >
                                 <Plus className="h-3 w-3" />
@@ -198,7 +193,7 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={clearCart}
-                    className="cursor-pointer text-xs font-semibold text-[#5C3D1E]/75 underline underline-offset-2 hover:text-red-600"
+                    className="cursor-pointer text-xs font-bold text-[#526454] underline underline-offset-2 hover:text-red-600"
                   >
                     Clear all items
                   </button>
@@ -207,11 +202,11 @@ export function CartDrawer() {
             </div>
 
             {/* Footer */}
-            <div className="border-t border-[#FFB800]/25 bg-white p-5">
+            <div className="border-t-2 border-[#f6d76d] bg-[#fff9ea] p-5">
               {checkoutError && (
                 <p
                   role="alert"
-                  className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"
+                  className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700"
                 >
                   {checkoutError}
                 </p>
@@ -219,19 +214,19 @@ export function CartDrawer() {
 
               {items.length > 0 && (
                 <div className="mb-4 space-y-1.5 text-sm">
-                  <div className="flex justify-between text-[#5C3D1E]">
+                  <div className="flex justify-between font-bold text-[#526454]">
                     <span>Subtotal</span>
-                    <span className="font-semibold text-[#2A1A0A]">
+                    <span className="font-black text-[#075b35]">
                       {formatCurrency(subtotal)}
                     </span>
                   </div>
-                  <div className="flex justify-between border-t border-[#FFB800]/20 pt-2 text-base font-extrabold text-[#2A1A0A]">
+                  <div className="flex justify-between border-t border-[#f1d26b] pt-2 text-base font-black text-[#075b35]">
                     <span>Total</span>
                     <span>{formatCurrency(subtotal)}</span>
                   </div>
-                  <p className="pt-1 text-[11px] leading-snug text-[#5C3D1E]/85">
-                    Sending opens WhatsApp with your order summary. Our team will confirm your
-                    order directly in chat.
+                  <p className="pt-1 text-[11px] font-semibold text-[#526454]">
+                    Clicking Order on WhatsApp opens our chat with your order summary. Your
+                    order is confirmed once our team replies.
                   </p>
                 </div>
               )}
@@ -241,16 +236,16 @@ export function CartDrawer() {
                   type="button"
                   onClick={handleCheckout}
                   disabled={items.length === 0}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16A34A] px-5 py-3.5 text-sm font-extrabold text-white shadow-md shadow-[#16A34A]/25 transition hover:bg-[#15803D] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16a45c] px-5 py-3.5 text-sm font-black text-white shadow-md transition hover:bg-[#13834c] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Order on WhatsApp
+                  ORDER ON WHATSAPP
                 </button>
 
                 <Link
                   to="/cart"
                   onClick={closeDrawer}
-                  className="flex w-full items-center justify-center rounded-full border border-[#FFB800]/50 bg-[#FFF8E1] px-5 py-2.5 text-xs font-bold text-[#2A1A0A] transition hover:bg-[#FFE89E]"
+                  className="flex w-full items-center justify-center rounded-full border-2 border-[#f0b51a] bg-[#fff7d5] px-5 py-2.5 text-xs font-black text-[#075b35] transition hover:bg-[#ffefb7]"
                 >
                   Open Full Cart Page
                 </Link>

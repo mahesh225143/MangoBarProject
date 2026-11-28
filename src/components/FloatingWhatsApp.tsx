@@ -8,14 +8,14 @@ export function FloatingWhatsApp() {
     <motion.button
       type="button"
       onClick={() => openWhatsApp(SITE_CONFIG.defaultWhatsAppMessage)}
-      whileHover={{ scale: 1.06, y: -2 }}
+      whileHover={{ scale: 1.05, y: -2 }}
       whileTap={{ scale: 0.96 }}
-      className="fixed right-4 bottom-5 z-40 flex cursor-pointer items-center gap-2.5 rounded-full bg-[#16A34A] px-4 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#16A34A]/35 ring-4 ring-white/80 transition-colors hover:bg-[#15803D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A1A0A] sm:right-6 sm:bottom-6 sm:px-5"
-      aria-label="Order on WhatsApp"
+      className="fixed right-4 bottom-4 z-40 flex cursor-pointer items-center gap-2 rounded-full bg-[#16a45c] px-4 py-3 text-sm font-black text-white shadow-[0_9px_30px_#063d2640] transition-colors hover:bg-[#13834c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc928] sm:right-5 sm:bottom-5 sm:px-5"
+      aria-label="WhatsApp Mango Bar"
       title="Chat & Order on WhatsApp"
     >
-      <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-      <span className="hidden sm:inline">Order on WhatsApp</span>
+      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>WhatsApp Mango Bar</span>
     </motion.button>
   );
 }
