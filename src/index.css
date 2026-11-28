@@ -9,6 +9,8 @@
   --cream: #fff8df;
   --ink: #173b27;
   --shadow: 0 14px 35px #6939001b;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 }
 
 * {
@@ -17,14 +19,15 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: Nunito, Arial, sans-serif;
-  overflow-x: hidden;
+  font-family: var(--font-body);
+  overflow-x: clip;
 }
 
 a {
@@ -43,10 +46,10 @@ select {
   background: #064c2d;
   color: #fff4bd;
   text-align: center;
-  padding: 8px;
+  padding: 8px 12px;
   font-weight: 900;
   letter-spacing: 0.08em;
-  font-size: 0.76rem;
+  font-size: clamp(0.66rem, 2.2vw, 0.76rem);
 }
 
 .nav {
@@ -64,7 +67,9 @@ select {
 }
 
 .brand {
-  font: 800 1.65rem 'Baloo 2', Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 3.8vw, 1.65rem);
   color: var(--green);
   white-space: nowrap;
 }
@@ -85,8 +90,10 @@ select {
   border-radius: 99px;
   background: var(--green);
   color: white;
-  padding: 11px 16px;
+  padding: 10px 16px;
   font-weight: 900;
+  font-size: 0.9rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -94,11 +101,11 @@ select {
   position: relative;
   isolation: isolate;
   min-height: 570px;
-  padding: 76px clamp(22px, 7vw, 100px) 70px;
+  padding: 72px clamp(20px, 6vw, 90px) 72px;
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   background:
     radial-gradient(ellipse at 80% 35%, #ffe981 0, transparent 34%),
     linear-gradient(135deg, #fff2a5, #ffc52e 65%, #ff9d24);
@@ -131,13 +138,17 @@ select {
   border-radius: 99px;
   padding: 9px 15px;
   font-weight: 900;
+  font-size: clamp(0.72rem, 2vw, 0.85rem);
   color: var(--green);
   box-shadow: 0 5px 0 #e99b1e35;
 }
 
 .hero h1 {
-  font: 800 clamp(3.3rem, 7vw, 6.5rem) / 0.88 'Baloo 2', Georgia, serif;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6.2vw, 5.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   margin: 22px 0 18px;
   color: var(--green);
 }
@@ -149,7 +160,7 @@ select {
 }
 
 .hero p {
-  font-size: 1.12rem;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
   line-height: 1.7;
   max-width: 510px;
   font-weight: 800;
@@ -171,7 +182,7 @@ select {
   border-radius: 99px;
   border: 0;
   cursor: pointer;
-  font-weight: 1000;
+  font-weight: 900;
   box-shadow: 0 6px 0 #003d2522;
   transition: 0.2s;
 }
@@ -185,23 +196,17 @@ select {
   color: white;
 }
 
-.btn-yellow {
-  background: #fff7d5;
-  color: var(--green);
-  border: 2px solid #f0b51a;
-}
-
 .hero-art {
   position: relative;
-  min-height: 450px;
+  min-height: 440px;
   display: grid;
   place-items: center;
-  padding: 20px 44px;
+  padding: 24px 48px;
 }
 
 .hero-widget-wrap {
   position: relative;
-  width: min(100%, 425px);
+  width: clamp(240px, 31vw, 425px);
   display: grid;
   place-items: center;
 }
@@ -223,7 +228,8 @@ select {
   color: var(--green);
   padding: 12px 17px;
   border-radius: 20px;
-  font-weight: 1000;
+  font-weight: 900;
+  font-size: clamp(0.78rem, 1.1vw, 0.95rem);
   line-height: 1.25;
   white-space: nowrap;
   box-shadow: var(--shadow);
@@ -244,7 +250,7 @@ select {
   color: white;
   border-radius: 99px;
   padding: 12px 20px;
-  font-size: 0.9rem;
+  font-size: clamp(0.76rem, 1.05vw, 0.9rem);
   letter-spacing: 0.03em;
 }
 
@@ -292,7 +298,7 @@ select {
 
 .kicker {
   color: var(--orange);
-  font-weight: 1000;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-size: 0.78rem;
@@ -300,7 +306,10 @@ select {
 }
 
 .section h2 {
-  font: 800 clamp(2.4rem, 5vw, 4rem) / 1 'Baloo 2', Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  line-height: 1.02;
   margin: 8px 0 12px;
   color: var(--green);
 }
@@ -332,7 +341,7 @@ select {
 }
 
 .story h2 {
-  font-size: clamp(2.5rem, 4vw, 3.7rem);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
 }
 
 .badges {
@@ -370,6 +379,8 @@ select {
   box-shadow: var(--shadow);
   transition: 0.25s;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .product:hover {
@@ -399,16 +410,22 @@ select {
   border: 3px solid #fff2a4;
   border-radius: 99px;
   padding: 8px 12px;
-  font-weight: 1000;
+  font-weight: 900;
   transform: rotate(-8deg);
 }
 
 .product-body {
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .product h3 {
-  font: 800 1.65rem / 1.05 'Baloo 2', Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1.08;
   margin: 0 0 7px;
   color: var(--green);
 }
@@ -418,7 +435,7 @@ select {
   line-height: 1.55;
   color: #526454;
   font-weight: 700;
-  min-height: 48px;
+  flex: 1;
 }
 
 .price-row {
@@ -429,8 +446,8 @@ select {
 }
 
 .price {
-  font-size: 1.8rem;
-  font-weight: 1000;
+  font-size: 1.75rem;
+  font-weight: 900;
   color: var(--orange);
 }
 
@@ -447,13 +464,13 @@ select {
   background: #fff3c7;
   padding: 8px 12px;
   cursor: pointer;
-  font-weight: 1000;
+  font-weight: 900;
 }
 
 .qty span {
   min-width: 27px;
   text-align: center;
-  font-weight: 1000;
+  font-weight: 900;
 }
 
 .add {
@@ -464,7 +481,7 @@ select {
   border: 0;
   border-radius: 13px;
   padding: 13px;
-  font-weight: 1000;
+  font-weight: 900;
   cursor: pointer;
 }
 
@@ -499,7 +516,7 @@ select {
   border: 0;
   border-radius: 99px;
   padding: 12px 16px;
-  font-weight: 1000;
+  font-weight: 900;
   cursor: pointer;
 }
 
@@ -560,7 +577,9 @@ select {
 
 .bulk-form h3 {
   margin: 0;
-  font: 800 1.7rem 'Baloo 2', Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
 }
 
 .bulk-form input,
@@ -585,15 +604,16 @@ select {
   border: 0;
   border-radius: 12px;
   padding: 14px;
-  font-weight: 1000;
+  font-weight: 900;
   cursor: pointer;
 }
 
 .quality {
+  max-width: 1200px;
+  margin: 30px auto 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  margin-top: 30px;
 }
 
 .quality div {
@@ -602,7 +622,7 @@ select {
   padding: 18px;
   border-radius: 18px;
   text-align: center;
-  font-weight: 1000;
+  font-weight: 900;
 }
 
 .quality b {
@@ -622,20 +642,23 @@ select {
 }
 
 .footer strong {
-  font: 800 1.7rem 'Baloo 2', Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
   color: #ffcb2e;
 }
 
 .wa-float {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 16px;
+  bottom: 16px;
   z-index: 30;
   background: #16a45c;
   color: white;
-  padding: 13px 18px;
+  padding: 12px 17px;
   border-radius: 99px;
-  font-weight: 1000;
+  font-weight: 900;
+  font-size: 0.9rem;
   box-shadow: 0 9px 30px #063d2640;
 }
 
@@ -644,48 +667,39 @@ select {
   opacity: 0.8;
 }
 
-@media (max-width: 850px) {
-  .navlinks {
-    display: none;
-  }
-
+@media (max-width: 1120px) {
   .hero {
     grid-template-columns: 1fr;
     padding-top: 52px;
+    padding-bottom: 56px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
   }
 
   .hero-art {
-    min-height: 310px;
-    padding: 34px 16px;
+    min-height: 330px;
+    padding: 36px 24px;
   }
 
   .hero-widget-wrap {
-    max-width: 275px;
-  }
-
-  .tag-one {
-    right: auto;
-    left: -22px;
-    top: -30px;
-    padding: 9px 13px;
-    font-size: 0.8rem;
-  }
-
-  .tag-two {
-    left: auto;
-    right: -22px;
-    bottom: -28px;
-    padding: 9px 14px;
-    font-size: 0.78rem;
+    width: clamp(250px, 44vw, 370px);
   }
 
   .products {
-    grid-template-columns: 1fr;
-    max-width: 480px;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 900px;
   }
 
-  .product-img {
-    height: 270px;
+  .cartbar {
+    bottom: 72px;
+  }
+}
+
+@media (max-width: 850px) {
+  .navlinks {
+    display: none;
   }
 
   .story,
@@ -694,7 +708,7 @@ select {
   }
 
   .story-photo {
-    height: 250px;
+    height: 260px;
   }
 
   .quality {
@@ -705,15 +719,42 @@ select {
     padding-top: 55px;
     padding-bottom: 55px;
   }
-
-  .hero h1 {
-    font-size: clamp(3.2rem, 16vw, 5.4rem);
-  }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 680px) {
+  .products {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .product-img,
   .melon-product-img {
-    height: 270px;
+    height: 260px;
+  }
+
+  .hero-art {
+    min-height: 300px;
+    padding: 34px 12px;
+  }
+
+  .hero-widget-wrap {
+    width: min(70vw, 275px);
+  }
+
+  .tag-one {
+    right: auto;
+    left: -18px;
+    top: -32px;
+    padding: 9px 13px;
+    font-size: 0.78rem;
+  }
+
+  .tag-two {
+    left: auto;
+    right: -18px;
+    bottom: -30px;
+    padding: 9px 14px;
+    font-size: 0.76rem;
   }
 }
 
