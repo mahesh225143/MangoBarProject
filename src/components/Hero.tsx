@@ -28,9 +28,6 @@ export function Hero() {
           <a className="btn btn-green" href="#menu" onClick={scrollToMenu}>
             🥭 EXPLORE OUR MENU ↓
           </a>
-          <a className="btn btn-yellow" href="#menu" onClick={scrollToMenu}>
-            ORDER YOUR FAVOURITES
-          </a>
         </div>
       </div>
 
