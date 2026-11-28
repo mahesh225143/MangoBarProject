@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-mango-50: #fffbeb;
+  --color-mango-100: #fef3c7;
+  --color-mango-200: #fde68a;
+  --color-mango-300: #fcd34d;
+  --color-mango-400: #fbbf24;
+  --color-mango-500: #ffb800;
+  --color-mango-600: #f59e0b;
+
+  --color-tangerine-500: #ff7a00;
+  --color-tangerine-600: #ea580c;
+
+  --color-tropical-500: #16a34a;
+  --color-tropical-600: #15803d;
+  --color-tropical-50: #f0fdf4;
+
+  --color-cream-50: #fffdf5;
+  --color-cream-100: #fff8e1;
+  --color-espresso-900: #2a1a0a;
+  --color-espresso-700: #5c3d1e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fffdf5;
+    color: #2a1a0a;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom mango rain keyframe animation (GPU-accelerated transform + opacity only) */
+@keyframes mangoFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--mango-drift, 32px), 108vh, 0) rotate(var(--mango-spin, 140deg));
+    opacity: 0;
+  }
+}
+
+.animate-mango-fall {
+  animation-name: mangoFall;
+  animation-timing-function: cubic-bezier(0.35, 0.08, 0.6, 0.95);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mango-fall,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}
