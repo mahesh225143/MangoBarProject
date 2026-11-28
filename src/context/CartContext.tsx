@@ -9,8 +9,7 @@ export interface CartItem {
 export interface CartContextValue {
   items: CartItem[];
   totalItems: number;
-  subtotal: number | null;
-  hasUnpricedItems: boolean;
+  subtotal: number;
   isDrawerOpen: boolean;
   lastAddedProductId: string | null;
   openDrawer: () => void;
@@ -19,11 +18,12 @@ export interface CartContextValue {
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
+  changeQuantityByDelta: (product: Product, delta: number) => void;
   clearCart: () => void;
   getItemQuantity: (productId: string) => number;
 }
 
-const CART_STORAGE_KEY = 'mango_bar_cart_v1';
+const CART_STORAGE_KEY = 'mango_bar_cart_v2';
 
 export const CartContext = createContext<CartContextValue | undefined>(undefined);
 
@@ -44,7 +44,7 @@ function loadInitialCart(): CartItem[] {
             entry.quantity > 0 &&
             entry.product &&
             typeof entry.product.id === 'string' &&
-            typeof entry.product.name === 'string'
+            typeof entry.product.price === 'number'
         )
     );
   } catch {
@@ -85,16 +85,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setLastAddedProductId(product.id);
   }, []);
 
-  useEffect(() => {
-    if (!lastAddedProductId) return;
-    const timer = window.setTimeout(() => setLastAddedProductId(null), 1600);
-    return () => window.clearTimeout(timer);
-  }, [lastAddedProductId]);
-
-  const removeFromCart = useCallback((productId: string) => {
-    setItems((prev) => prev.filter((item) => item.product.id !== productId));
-  }, []);
-
   const updateQuantity = useCallback((productId: string, quantity: number) => {
     if (quantity <= 0) {
       setItems((prev) => prev.filter((item) => item.product.id !== productId));
@@ -105,6 +95,33 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         item.product.id === productId ? { ...item, quantity } : item
       )
     );
+  }, []);
+
+  const changeQuantityByDelta = useCallback((product: Product, delta: number) => {
+    setItems((prev) => {
+      const existing = prev.find((item) => item.product.id === product.id);
+      const currentQty = existing ? existing.quantity : 0;
+      const nextQty = Math.max(0, currentQty + delta);
+      if (nextQty === 0) {
+        return prev.filter((item) => item.product.id !== product.id);
+      }
+      if (existing) {
+        return prev.map((item) =>
+          item.product.id === product.id ? { ...item, product, quantity: nextQty } : item
+        );
+      }
+      return [...prev, { product, quantity: nextQty }];
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!lastAddedProductId) return;
+    const timer = window.setTimeout(() => setLastAddedProductId(null), 1400);
+    return () => window.clearTimeout(timer);
+  }, [lastAddedProductId]);
+
+  const removeFromCart = useCallback((productId: string) => {
+    setItems((prev) => prev.filter((item) => item.product.id !== productId));
   }, []);
 
   const clearCart = useCallback(() => {
@@ -122,26 +139,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [items]
   );
 
-  const hasUnpricedItems = useMemo(
-    () => items.some((item) => item.product.price === null),
+  const subtotal = useMemo(
+    () => items.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
     [items]
   );
-
-  const subtotal = useMemo(() => {
-    if (items.length === 0) return 0;
-    if (hasUnpricedItems) return null;
-    return items.reduce(
-      (sum, item) => sum + (item.product.price ?? 0) * item.quantity,
-      0
-    );
-  }, [items, hasUnpricedItems]);
 
   const value = useMemo<CartContextValue>(
     () => ({
       items,
       totalItems,
       subtotal,
-      hasUnpricedItems,
       isDrawerOpen,
       lastAddedProductId,
       openDrawer,
@@ -150,6 +157,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       addToCart,
       removeFromCart,
       updateQuantity,
+      changeQuantityByDelta,
       clearCart,
       getItemQuantity,
     }),
@@ -157,7 +165,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       items,
       totalItems,
       subtotal,
-      hasUnpricedItems,
       isDrawerOpen,
       lastAddedProductId,
       openDrawer,
@@ -166,6 +173,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       addToCart,
       removeFromCart,
       updateQuantity,
+      changeQuantityByDelta,
       clearCart,
       getItemQuantity,
     ]

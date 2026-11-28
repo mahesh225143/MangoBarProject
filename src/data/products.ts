@@ -1,88 +1,65 @@
-import mangoMadnessBowlImg from '../assets/mango-madness-bowl.jpg';
-import mangoThickShakeImg from '../assets/mango-thick-shake.jpg';
-import mangoMatkaKulfiImg from '../assets/mango-matka-kulfi.jpg';
-import melonMadnessImg from '../assets/melon-madness.jpg';
-
-export type ProductCategory = 'Bowls' | 'Shakes & Pulp' | 'Kulfi & Specials';
+import mangoManiaImg from '../assets/ref/ref-3.jpg';
+import mangoCloudShakeImg from '../assets/ref/ref-4.jpg';
+import mangoMatkaRoyaleImg from '../assets/ref/ref-5.jpg';
+import muskMelonMadnessImg from '../assets/ref/ref-6.jpg';
 
 export interface Product {
   id: string;
   name: string;
-  emoji: string;
+  displayTitle: string;
   description: string;
-  /**
-   * Central editable price in INR.
-   */
-  price: number | null;
+  price: number;
   image: string;
   imageAlt: string;
-  category: ProductCategory;
-  tag?: string;
-  highlights: string[];
+  tag: string;
+  isMelon?: boolean;
 }
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'mango-mania',
-    name: 'MANGO MANIA',
-    emoji: '🥭',
+    id: 'mania',
+    name: 'Mango Mania',
+    displayTitle: 'MANGO MANIA 🥭',
     description:
       'Pure mango vibes. Every single sip. Finished with mango bites and a straw.',
     price: 69,
-    image: mangoThickShakeImg,
-    imageAlt:
-      'Chilled glass of Mango Mania pure mango drink topped with fresh mango cubes and a striped straw',
-    category: 'Shakes & Pulp',
+    image: mangoManiaImg,
+    imageAlt: 'Fresh mango juice in a glass',
     tag: 'JUICY HIT ⚡',
-    highlights: ['Pure Mango Pulp', 'Mango Bites', 'Served Chilled'],
   },
   {
-    id: 'mango-cloud-shake',
-    name: 'MANGO CLOUD SHAKE',
-    emoji: '☁️',
+    id: 'cloud',
+    name: 'Mango Cloud Shake',
+    displayTitle: 'MANGO CLOUD SHAKE ☁️',
     description:
       'Thick, creamy and loaded with mango happiness, cream, nuts and waffle crunch.',
     price: 139,
-    image: mangoMadnessBowlImg,
-    imageAlt:
-      'Thick creamy Mango Cloud dessert loaded with fresh mango chunks, cream, and crunchy dry fruits',
-    category: 'Bowls',
+    image: mangoCloudShakeImg,
+    imageAlt: 'Creamy mango shake',
     tag: 'CREAMY DREAM ☁️',
-    highlights: ['Thick & Creamy', 'Fresh Mango', 'Nuts & Crunch'],
   },
   {
-    id: 'mango-matka-royale',
-    name: 'MANGO MATKA ROYALE',
-    emoji: '👑',
+    id: 'matka',
+    name: 'Mango Matka Royale',
+    displayTitle: 'MANGO MATKA ROYALE 👑',
     description:
       'Mango slices mixed with cream, topped with pistachios. No added sugar, as described by Mango Bar.',
     price: 129,
-    image: mangoMatkaKulfiImg,
-    imageAlt:
-      'Traditional terracotta clay matka pot filled with creamy Mango Matka Royale topped with pistachios and almonds',
-    category: 'Kulfi & Specials',
+    image: mangoMatkaRoyaleImg,
+    imageAlt: 'Creamy mango dessert topped with nuts',
     tag: 'ROYAL TREAT 👑',
-    highlights: ['Clay Matka', 'No Added Sugar', 'Pistachio Topped'],
   },
   {
-    id: 'musk-melon-madness',
-    name: 'MUSK MELON MADNESS',
-    emoji: '🍈',
+    id: 'melon',
+    name: 'Musk Melon Madness',
+    displayTitle: 'MUSK MELON MADNESS 🍈',
     description:
       'A whole fresh muskmelon filled with thick, creamy muskmelon juice, topped with fresh cream and generously garnished with crunchy dry fruits. A refreshing treat served right in the fruit!',
     price: 149,
-    image: melonMadnessImg,
+    image: muskMelonMadnessImg,
     imageAlt:
-      'Musk Melon Madness served inside a hollowed whole fresh muskmelon filled with thick creamy muskmelon juice and loaded dry fruits',
-    category: 'Kulfi & Specials',
+      'Whole muskmelon filled with creamy muskmelon juice, topped with fresh cream and dry fruits',
     tag: 'MELON MAGIC 🍈',
-    highlights: ['Served in Whole Fruit', 'Fresh Cream', 'Crunchy Dry Fruits'],
+    isMelon: true,
   },
-];
-
-export const PRODUCT_CATEGORIES: Array<'All' | ProductCategory> = [
-  'All',
-  'Bowls',
-  'Shakes & Pulp',
-  'Kulfi & Specials',
 ];

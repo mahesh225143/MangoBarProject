@@ -1,85 +1,684 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Nunito", Arial, system-ui, sans-serif;
-
-  --color-mango-yellow: #ffc928;
-  --color-mango-gold: #ff9f0a;
-  --color-mango-orange: #f15a24;
-  --color-mango-green: #075b35;
-  --color-mango-forest: #064c2d;
-  --color-mango-deep: #063c26;
-  --color-mango-leaf: #13834c;
-  --color-mango-cream: #fff8df;
-  --color-mango-ink: #173b27;
+:root {
+  --yellow: #ffc928;
+  --gold: #ff9f0a;
+  --orange: #f15a24;
+  --green: #075b35;
+  --leaf: #13834c;
+  --cream: #fff8df;
+  --ink: #173b27;
+  --shadow: 0 14px 35px #6939001b;
 }
 
-@layer base {
-  html {
-    font-family: var(--font-sans);
-    background-color: #fff8df;
-    color: #173b27;
-  }
-
-  h1,
-  h2,
-  h3,
-  .font-display {
-    font-family: var(--font-display);
-  }
+* {
+  box-sizing: border-box;
 }
 
-.hero-gradient {
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Nunito, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.topline {
+  background: #064c2d;
+  color: #fff4bd;
+  text-align: center;
+  padding: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px clamp(16px, 5vw, 70px);
+  background: #fff9eaf2;
+  backdrop-filter: blur(14px);
+  border-bottom: 2px solid #f6d76d;
+}
+
+.brand {
+  font: 800 1.65rem 'Baloo 2', Georgia, serif;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--orange);
+}
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+  font-weight: 900;
+  font-size: 0.92rem;
+}
+
+.cart-pill {
+  border: 0;
+  border-radius: 99px;
+  background: var(--green);
+  color: white;
+  padding: 11px 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 570px;
+  padding: 76px clamp(22px, 7vw, 100px) 70px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 24px;
   background:
     radial-gradient(ellipse at 80% 35%, #ffe981 0, transparent 34%),
     linear-gradient(135deg, #fff2a5, #ffc52e 65%, #ff9d24);
+  overflow: hidden;
 }
 
-.menu-gradient {
-  background: linear-gradient(#fff6d5, #ffefb7);
+.hero:after {
+  content: '🥭';
+  position: absolute;
+  font-size: 24rem;
+  opacity: 0.09;
+  right: -35px;
+  bottom: -115px;
+  transform: rotate(-18deg);
+  z-index: -1;
 }
 
-.card-shadow {
-  box-shadow: 0 14px 35px #6939001b;
+.hero-copy {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
 }
 
-.pill-shadow {
-  box-shadow: 0 6px 0 #003d2522;
-}
-
-.eyebrow-shadow {
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: #fff8df;
+  border: 1px solid #f6cf4d;
+  border-radius: 99px;
+  padding: 9px 15px;
+  font-weight: 900;
+  color: var(--green);
   box-shadow: 0 5px 0 #e99b1e35;
 }
 
-/* Custom mango rain keyframe animation (GPU-accelerated transform + opacity only) */
-@keyframes mangoFall {
+.hero h1 {
+  font: 800 clamp(3.3rem, 7vw, 6.5rem) / 0.88 'Baloo 2', Georgia, serif;
+  letter-spacing: -0.04em;
+  margin: 22px 0 18px;
+  color: var(--green);
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--orange);
+  text-shadow: 2px 3px 0 #fff2a2;
+}
+
+.hero p {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  max-width: 510px;
+  font-weight: 800;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 99px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 1000;
+  box-shadow: 0 6px 0 #003d2522;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-green {
+  background: var(--green);
+  color: white;
+}
+
+.btn-yellow {
+  background: #fff7d5;
+  color: var(--green);
+  border: 2px solid #f0b51a;
+}
+
+.hero-art {
+  position: relative;
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-art-full {
+  min-height: 0;
+  width: 100%;
+  place-items: center;
+}
+
+.hero-photo-full {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  aspect-ratio: 796 / 475;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  box-shadow: none;
+  transform: none;
+}
+
+.mango-rain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.fall {
+  position: absolute;
+  top: -100px;
+  animation: fall linear forwards;
+  filter: drop-shadow(0 6px 5px #76400022);
+}
+
+@keyframes fall {
   0% {
-    transform: translate3d(0, -110px, 0) rotate(0deg);
+    transform: translateY(-110px) rotate(0deg);
     opacity: 0;
   }
-  12% {
-    opacity: 0.92;
+  8% {
+    opacity: 1;
   }
   85% {
-    opacity: 0.85;
+    opacity: 1;
   }
   100% {
-    transform: translate3d(var(--mango-drift, 32px), 110vh, 0) rotate(var(--mango-spin, 340deg));
+    transform: translateY(110vh) rotate(380deg);
     opacity: 0;
   }
 }
 
-.animate-mango-fall {
-  animation-name: mangoFall;
-  animation-timing-function: cubic-bezier(0.35, 0.08, 0.6, 0.95);
-  animation-fill-mode: forwards;
-  filter: drop-shadow(0 6px 5px #76400022);
-  will-change: transform, opacity;
+.section {
+  padding: 76px clamp(18px, 5vw, 72px);
+}
+
+.section-head {
+  text-align: center;
+  margin: 0 auto 34px;
+  max-width: 760px;
+}
+
+.kicker {
+  color: var(--orange);
+  font-weight: 1000;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.78rem;
+  display: block;
+}
+
+.section h2 {
+  font: 800 clamp(2.4rem, 5vw, 4rem) / 1 'Baloo 2', Georgia, serif;
+  margin: 8px 0 12px;
+  color: var(--green);
+}
+
+.section-head p {
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+  background: #fffdf4;
+}
+
+.story p {
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+.story-photo {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+
+.story h2 {
+  font-size: clamp(2.5rem, 4vw, 3.7rem);
+}
+
+.badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.badge {
+  background: #fff0ae;
+  border: 1px solid #f1d26b;
+  border-radius: 14px;
+  padding: 10px 13px;
+  font-weight: 900;
+}
+
+.menu {
+  background: linear-gradient(#fff6d5, #ffefb7);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.product {
+  background: #fffdf6;
+  border: 1px solid #f2e4b7;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: 0.25s;
+  position: relative;
+}
+
+.product:hover {
+  transform: translateY(-8px) rotate(-0.4deg);
+}
+
+.product-img {
+  height: 245px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.melon-product-img {
+  object-fit: cover;
+  object-position: center center;
+  width: 100%;
+  height: 245px;
+}
+
+.sticker {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--orange);
+  color: #fff;
+  border: 3px solid #fff2a4;
+  border-radius: 99px;
+  padding: 8px 12px;
+  font-weight: 1000;
+  transform: rotate(-8deg);
+}
+
+.product-body {
+  padding: 20px;
+}
+
+.product h3 {
+  font: 800 1.65rem / 1.05 'Baloo 2', Georgia, serif;
+  margin: 0 0 7px;
+  color: var(--green);
+}
+
+.product p {
+  margin: 0 0 14px;
+  line-height: 1.55;
+  color: #526454;
+  font-weight: 700;
+  min-height: 48px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: 1000;
+  color: var(--orange);
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e8d9ad;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.qty button {
+  border: 0;
+  background: #fff3c7;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 1000;
+}
+
+.qty span {
+  min-width: 27px;
+  text-align: center;
+  font-weight: 1000;
+}
+
+.add {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 13px;
+  padding: 13px;
+  font-weight: 1000;
+  cursor: pointer;
+}
+
+.add:hover {
+  background: var(--leaf);
+}
+
+.cartbar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 10;
+  display: none;
+  max-width: 700px;
+  margin: 25px auto 0;
+  background: #064c2d;
+  color: white;
+  border-radius: 20px;
+  padding: 14px 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 15px 35px #052f1e45;
+}
+
+.cartbar.show {
+  display: flex;
+}
+
+.cartbar button {
+  background: #ffc928;
+  color: #143b27;
+  border: 0;
+  border-radius: 99px;
+  padding: 12px 16px;
+  font-weight: 1000;
+  cursor: pointer;
+}
+
+.bulk {
+  background: var(--green);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.bulk:before {
+  content: '🥭';
+  position: absolute;
+  right: 2%;
+  top: -50px;
+  font-size: 17rem;
+  opacity: 0.13;
+  transform: rotate(18deg);
+}
+
+.bulk-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  align-items: center;
+  position: relative;
+}
+
+.bulk h2 {
+  color: #ffcf2d;
+}
+
+.bulk p {
+  line-height: 1.7;
+  color: #fff5ce;
+  font-weight: 700;
+}
+
+.bulk-photo {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.bulk-form {
+  background: #fff9e5;
+  color: var(--ink);
+  padding: 24px;
+  border-radius: 24px;
+  display: grid;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.bulk-form h3 {
+  margin: 0;
+  font: 800 1.7rem 'Baloo 2', Georgia, serif;
+}
+
+.bulk-form input,
+.bulk-form select,
+.bulk-form textarea {
+  width: 100%;
+  border: 1px solid #e7d9a7;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fffefa;
+  color: #173b27;
+}
+
+.bulk-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.bulk-form button {
+  background: var(--orange);
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 1000;
+  cursor: pointer;
+}
+
+.quality {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.quality div {
+  background: #fff5cb;
+  color: var(--green);
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  font-weight: 1000;
+}
+
+.quality b {
+  display: block;
+  font-size: 1.7rem;
+  margin-bottom: 5px;
+}
+
+.footer {
+  background: #063c26;
+  color: #fff6d7;
+  padding: 35px clamp(18px, 5vw, 72px);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer strong {
+  font: 800 1.7rem 'Baloo 2', Georgia, serif;
+  color: #ffcb2e;
+}
+
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  background: #16a45c;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 99px;
+  font-weight: 1000;
+  box-shadow: 0 9px 30px #063d2640;
+}
+
+.note {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 850px) {
+  .navlinks {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 52px;
+  }
+
+  .hero-art {
+    min-height: 280px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .product-img {
+    height: 270px;
+  }
+
+  .story,
+  .bulk-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .story-photo {
+    height: 250px;
+  }
+
+  .quality {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 16vw, 5.4rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .melon-product-img {
+    height: 270px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-art-full {
+    min-height: 0;
+  }
+  .hero-photo-full {
+    width: min(100%, 560px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-mango-fall {
-    animation: none !important;
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }

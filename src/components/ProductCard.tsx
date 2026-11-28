@@ -1,7 +1,4 @@
-import { useState } from 'react';
-import { Check } from 'lucide-react';
 import type { Product } from '../data/products';
-import { formatCardPrice } from '../utils/formatCurrency';
 import { useCart } from '../hooks/useCart';
 
 interface ProductCardProps {
@@ -9,98 +6,57 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { addToCart, getItemQuantity, lastAddedProductId } = useCart();
-  const [quantity, setQuantity] = useState(0);
+  const { getItemQuantity, changeQuantityByDelta, addToCart } = useCart();
+  const qty = getItemQuantity(product.id);
 
-  const inCartQuantity = getItemQuantity(product.id);
-  const justAdded = lastAddedProductId === product.id;
-
-  const handleAdd = () => {
-    const qtyToAdd = quantity > 0 ? quantity : 1;
-    addToCart(product, qtyToAdd);
-    setQuantity(0);
+  const handleAddProduct = () => {
+    if (qty === 0) {
+      addToCart(product, 1);
+    }
+    window.setTimeout(() => {
+      const bar = document.getElementById('cartbar');
+      if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
   };
 
   return (
-    <article className="card-shadow group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-[#f2e4b7] bg-[#fffdf6] transition duration-200 hover:-translate-y-2 hover:-rotate-[0.4deg]">
-      {/* Tilted Sticker Pill */}
-      {product.tag && (
-        <span className="absolute top-3.5 left-3.5 z-10 -rotate-[8deg] rounded-full border-[3px] border-[#fff2a4] bg-[#f15a24] px-3 py-1.5 text-[0.78rem] font-black tracking-wide text-white shadow-md">
-          {product.tag}
-        </span>
-      )}
-
-      {/* Product Photo */}
-      <div className="h-[245px] w-full overflow-hidden bg-[#fff3c7]">
-        <img
-          src={product.image}
-          alt={product.imageAlt}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-
-      {/* Card Body */}
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-[1.6rem] leading-[1.05] font-extrabold text-[#075b35]">
-          {product.name} {product.emoji}
-        </h3>
-
-        <p className="mt-2.5 min-h-[48px] flex-1 text-[0.95rem] leading-relaxed font-semibold text-[#526454]">
-          {product.description}
-        </p>
-
-        {/* Price + Qty Stepper Row */}
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-[1.75rem] leading-none font-black text-[#f15a24]">
-            {formatCardPrice(product.price)}
-          </span>
-
-          <div
-            className="flex items-center overflow-hidden rounded-[12px] border border-[#f1d26b] bg-white"
-            role="group"
-            aria-label={`Select quantity for ${product.name}`}
-          >
+    <article
+      className="product"
+      data-id={product.id}
+      data-name={product.name}
+      data-price={product.price}
+    >
+      <span className="sticker">{product.tag}</span>
+      <img
+        className={product.isMelon ? 'product-img melon-product-img' : 'product-img'}
+        src={product.image}
+        alt={product.imageAlt}
+      />
+      <div className="product-body">
+        <h3>{product.displayTitle}</h3>
+        <p>{product.description}</p>
+        <div className="price-row">
+          <span className="price">₹{product.price}</span>
+          <div className="qty">
             <button
               type="button"
-              onClick={() => setQuantity((q) => Math.max(0, q - 1))}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center bg-[#fff3c7] text-base font-black text-[#075b35] transition hover:bg-[#ffe48f]"
-              aria-label={`Decrease quantity for ${product.name}`}
+              onClick={() => changeQuantityByDelta(product, -1)}
+              aria-label={`Decrease ${product.name} quantity`}
             >
               −
             </button>
-            <span className="min-w-8 text-center text-sm font-black text-[#075b35]">
-              {quantity}
-            </span>
+            <span id={`q-${product.id}`}>{qty}</span>
             <button
               type="button"
-              onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center bg-[#fff3c7] text-base font-black text-[#075b35] transition hover:bg-[#ffe48f]"
-              aria-label={`Increase quantity for ${product.name}`}
+              onClick={() => changeQuantityByDelta(product, 1)}
+              aria-label={`Increase ${product.name} quantity`}
             >
               +
             </button>
           </div>
         </div>
-
-        {/* Full-Width Add to Cart Button */}
-        <button
-          type="button"
-          onClick={handleAdd}
-          className={`mt-3.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[13px] py-[13px] text-sm font-black tracking-wide text-white uppercase transition active:scale-[0.98] ${
-            justAdded ? 'bg-[#16a45c]' : 'bg-[#075b35] hover:bg-[#13834c]'
-          }`}
-        >
-          {justAdded ? (
-            <>
-              <Check className="h-4 w-4" aria-hidden="true" />
-              ADDED! {inCartQuantity > 0 ? `(${inCartQuantity} in cart)` : ''}
-            </>
-          ) : (
-            <>
-              ＋ ADD TO CART{inCartQuantity > 0 ? ` (${inCartQuantity})` : ''}
-            </>
-          )}
+        <button type="button" className="add" onClick={handleAddProduct}>
+          ＋ ADD TO CART
         </button>
       </div>
     </article>
