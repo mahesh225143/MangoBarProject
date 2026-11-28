@@ -5,9 +5,9 @@ import { formatCurrency } from './formatCurrency';
 export interface BulkOrderDetails {
   customerName: string;
   phoneNumber: string;
-  requirement: string;
-  quantity: string;
+  eventType: string;
   preferredDate: string;
+  guests: string;
   additionalMessage?: string;
 }
 
@@ -61,24 +61,24 @@ export function buildCartCheckoutMessage(items: CartItem[]): string {
 }
 
 /**
- * Formats a bulk / event enquiry into a structured WhatsApp message.
+ * Formats a bulk / celebration quote request into a structured WhatsApp message.
  */
 export function buildBulkOrderMessage(details: BulkOrderDetails): string {
   const parts = [
     SITE_CONFIG.defaultWhatsAppMessage,
     '',
-    'Bulk / Party Order Enquiry:',
+    'Bulk / Celebration Enquiry:',
     `Name: ${details.customerName.trim()}`,
     `Phone: ${details.phoneNumber.trim()}`,
-    `Product / Requirement: ${details.requirement.trim()}`,
-    `Quantity: ${details.quantity.trim()}`,
+    `Event Type: ${details.eventType.trim()}`,
     `Preferred Date: ${details.preferredDate.trim()}`,
+    `Number of Guests: ${details.guests.trim()}`,
   ];
 
   if (details.additionalMessage && details.additionalMessage.trim()) {
-    parts.push(`Additional Notes: ${details.additionalMessage.trim()}`);
+    parts.push(`Custom Ideas / Notes: ${details.additionalMessage.trim()}`);
   }
 
-  parts.push('', 'Please share availability and pricing. Thank you!');
+  parts.push('', 'Please share a custom quote and availability. Thank you!');
   return parts.join('\n');
 }

@@ -4,7 +4,6 @@ import { MangoRain } from '../components/MangoRain';
 import { AboutSection } from '../components/AboutSection';
 import { ProductGrid } from '../components/ProductGrid';
 import { BulkOrderForm } from '../components/BulkOrderForm';
-import { ContactSection } from '../components/ContactSection';
 
 export function Home() {
   useEffect(() => {
@@ -18,7 +17,6 @@ export function Home() {
       <AboutSection />
       <ProductGrid />
       <BulkOrderForm />
-      <ContactSection />
     </>
   );
 }
