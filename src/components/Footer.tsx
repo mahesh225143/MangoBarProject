@@ -19,11 +19,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#063c26] px-[clamp(18px,5vw,72px)] pt-12 pb-22 text-[#fff6d7]">
+    <footer className="bg-[#063c26] px-[clamp(18px,5vw,72px)] pt-12 pb-24 text-[#fff6d7]">
       <div className="mx-auto max-w-[1300px]">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Left column: Brand & Story */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-2 lg:col-span-5">
             <div className="flex items-center gap-3.5">
               <span
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ffd43b] to-[#ff920a] text-2xl shadow-md"
@@ -48,7 +48,7 @@ export function Footer() {
           </div>
 
           {/* Middle column: Quick Links */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-1 lg:col-span-3">
             <h3 className="text-sm font-black tracking-wider text-[#ffcb2e] uppercase">
               QUICK LINKS
             </h3>
@@ -103,7 +103,7 @@ export function Footer() {
           </div>
 
           {/* Right column: Order & Connect */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-1 lg:col-span-4">
             <h3 className="text-sm font-black tracking-wider text-[#ffcb2e] uppercase">
               ORDER &amp; CONNECT
             </h3>
@@ -112,7 +112,7 @@ export function Footer() {
                 href={buildWhatsAppUrl(SITE_CONFIG.defaultWhatsAppMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#16a45c] px-5 py-3.5 text-base font-black text-white shadow-md transition hover:bg-[#13834c]"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#16a45c] px-5 py-3 text-sm font-black whitespace-nowrap text-white shadow-md transition hover:bg-[#13834c] sm:text-base"
               >
                 <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>WhatsApp: {SITE_CONFIG.whatsappDisplayNumber}</span>
@@ -122,7 +122,7 @@ export function Footer() {
                 href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#a8822b] bg-[#0a4c30]/70 px-5 py-3 text-base font-black text-[#ffcb2e] transition hover:border-[#ffcb2e] hover:bg-[#0c5938]"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#a8822b] bg-[#0a4c30]/70 px-5 py-3 text-sm font-black whitespace-nowrap text-[#ffcb2e] transition hover:border-[#ffcb2e] hover:bg-[#0c5938] sm:text-base"
               >
                 <Instagram className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>Instagram: {SITE_CONFIG.instagramHandle}</span>
