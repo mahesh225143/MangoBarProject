@@ -160,8 +160,8 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: clamp(500px, calc(100vh - 104px), 780px);
-  padding: clamp(36px, 4.5vw, 64px) clamp(20px, 4.5vw, 84px);
+  min-height: auto;
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 4.5vw, 72px);
   display: flex;
   align-items: center;
   background-image:
@@ -175,12 +175,13 @@
 }
 
 .hero-inner {
+  max-width: 1320px;
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   align-items: center;
-  gap: clamp(20px, 2.5vw, 40px);
+  gap: clamp(20px, 2.5vw, 36px);
 }
 
 .hero:after {
@@ -195,11 +196,11 @@
 }
 
 .hero-copy {
-  max-width: 780px;
+  max-width: 680px;
   position: relative;
   z-index: 2;
-  padding: clamp(24px, 3vw, 40px) clamp(22px, 3.2vw, 44px);
-  border-radius: 36px 88px 40px 80px;
+  padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.8vw, 36px);
+  border-radius: 30px 72px 32px 68px;
   background: linear-gradient(135deg, #fff3b0f2, #ffda58ed 55%, #ffbe2ef2);
   border: 2px solid #fff7cf;
   box-shadow:
@@ -214,9 +215,9 @@
   background: #fff8df;
   border: 1px solid #f6cf4d;
   border-radius: 99px;
-  padding: 12px 22px;
+  padding: 10px 18px;
   font-weight: 900;
-  font-size: clamp(0.88rem, 1.25vw, 1.06rem);
+  font-size: clamp(0.84rem, 1.15vw, 1rem);
   color: var(--green);
   box-shadow: 0 5px 0 #e99b1e35;
 }
@@ -224,10 +225,10 @@
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.65rem, 6.2vw, 6.6rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  margin: 22px 0 18px;
+  font-size: clamp(2.45rem, 4.5vw, 4.85rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  margin: 16px 0 14px;
   color: var(--green);
   text-shadow:
     0 2px 16px rgba(255, 250, 222, 0.92),
@@ -244,9 +245,9 @@
 }
 
 .hero p {
-  font-size: clamp(1.12rem, 1.55vw, 1.42rem);
-  line-height: 1.65;
-  max-width: 680px;
+  font-size: clamp(1.04rem, 1.25vw, 1.24rem);
+  line-height: 1.55;
+  max-width: 600px;
   font-weight: 800;
   color: #0e331f;
   text-shadow: 0 1px 12px rgba(255, 250, 222, 0.95);
@@ -256,7 +257,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .btn {
@@ -288,12 +289,12 @@
   min-height: auto;
   display: grid;
   place-items: center;
-  padding: clamp(8px, 1.5vw, 18px) clamp(16px, 2.5vw, 32px) clamp(32px, 4vw, 56px);
+  padding: 12px 16px 20px;
 }
 
 .hero-widget-wrap {
   position: relative;
-  width: clamp(320px, 40vw, 590px);
+  width: clamp(320px, 36vw, 520px);
   display: grid;
   place-items: center;
 }
