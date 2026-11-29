@@ -46,10 +46,10 @@ select {
   background: #064c2d;
   color: #fff4bd;
   text-align: center;
-  padding: 8px 12px;
+  padding: 9px 12px;
   font-weight: 900;
   letter-spacing: 0.08em;
-  font-size: clamp(0.66rem, 2.2vw, 0.76rem);
+  font-size: clamp(0.74rem, 2.3vw, 0.86rem);
 }
 
 .nav {
@@ -60,7 +60,7 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 13px clamp(16px, 5vw, 70px);
+  padding: 14px clamp(16px, 5vw, 70px);
   background: #fff9eaf2;
   backdrop-filter: blur(14px);
   border-bottom: 2px solid #f6d76d;
@@ -69,7 +69,7 @@ select {
 .brand {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+  font-size: clamp(1.45rem, 4.2vw, 2.05rem);
   color: var(--green);
   white-space: nowrap;
 }
@@ -80,9 +80,9 @@ select {
 
 .navlinks {
   display: flex;
-  gap: 25px;
+  gap: 30px;
   font-weight: 900;
-  font-size: 0.92rem;
+  font-size: 1.08rem;
 }
 
 .cart-pill {
@@ -90,9 +90,9 @@ select {
   border-radius: 99px;
   background: var(--green);
   color: white;
-  padding: 10px 16px;
+  padding: 12px 20px;
   font-weight: 900;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   white-space: nowrap;
   cursor: pointer;
 }
