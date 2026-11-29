@@ -59,7 +59,7 @@ export function Navbar() {
               scrollToHash('#home');
             }}
           >
-            🥭 MANGO <span>BAR</span>
+            🥭 THE MANGO <span>BAR</span>
           </a>
 
           <nav className="navlinks" aria-label="Primary Navigation">
