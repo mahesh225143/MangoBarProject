@@ -23,20 +23,7 @@ export function Navbar() {
 
   const handleGoToCart = () => {
     setMobileOpen(false);
-    if (location.pathname !== '/') {
-      openDrawer();
-      return;
-    }
-    const menuEl = document.getElementById('menu');
-    if (menuEl) menuEl.scrollIntoView({ behavior: 'smooth' });
-    window.setTimeout(() => {
-      const bar = document.getElementById('cartbar');
-      if (bar) {
-        bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        openDrawer();
-      }
-    }, 250);
+    openDrawer();
   };
 
   const navItems = [

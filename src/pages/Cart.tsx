@@ -43,7 +43,7 @@ export function Cart() {
   };
 
   return (
-    <section className="menu-gradient min-h-[72vh] px-5 py-12 sm:px-10 lg:px-14 lg:py-16">
+    <section className="menu-gradient min-h-[72vh] px-5 pt-12 pb-24 sm:px-10 lg:px-14 lg:pt-16 lg:pb-24">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

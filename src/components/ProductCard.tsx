@@ -10,13 +10,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const qty = getItemQuantity(product.id);
 
   const handleAddProduct = () => {
-    if (qty === 0) {
-      addToCart(product, 1);
-    }
-    window.setTimeout(() => {
-      const bar = document.getElementById('cartbar');
-      if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 50);
+    addToCart(product, 1);
   };
 
   return (
@@ -55,8 +49,12 @@ export function ProductCard({ product }: ProductCardProps) {
             </button>
           </div>
         </div>
-        <button type="button" className="add" onClick={handleAddProduct}>
-          ＋ ADD TO CART
+        <button
+          type="button"
+          className={qty > 0 ? 'add in-cart' : 'add'}
+          onClick={handleAddProduct}
+        >
+          {qty > 0 ? `✓ IN CART (${qty}) · ADD +1` : '＋ ADD TO CART'}
         </button>
       </div>
     </article>

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, MessageCircle, ShoppingCart } from 'lucide-react';
 import { ProductGrid } from '../components/ProductGrid';
 import { BulkOrderForm } from '../components/BulkOrderForm';
 import { useCart } from '../hooks/useCart';
@@ -21,6 +21,15 @@ export function Menu() {
       <section className="hero-gradient px-5 py-12 sm:px-10 lg:px-14 lg:py-16">
         <div className="mx-auto flex max-w-[1300px] flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
+            <div className="mb-3">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 text-sm font-black text-[#f15a24] transition hover:text-[#075b35]"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                Back to Home
+              </Link>
+            </div>
             <span className="eyebrow-shadow inline-flex items-center rounded-full border border-[#f6cf4d] bg-[#fff8df] px-4 py-1.5 text-xs font-black tracking-wide text-[#075b35] uppercase">
               🌱 {SITE_CONFIG.tagline}
             </span>

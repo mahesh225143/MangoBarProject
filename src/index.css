@@ -26,7 +26,7 @@
 
   @media (min-width: 900px) {
     html {
-      font-size: clamp(11.5px, 0.2vw + 9.8px, 13.5px);
+      font-size: clamp(12.8px, 0.2vw + 10.5px, 14.5px);
     }
   }
 
@@ -167,7 +167,7 @@
   position: relative;
   isolation: isolate;
   min-height: auto;
-  padding: clamp(24px, 3vw, 44px) clamp(24px, 5vw, 96px);
+  padding: clamp(26px, 3.2vw, 46px) clamp(24px, 4.5vw, 76px);
   display: flex;
   align-items: center;
   background-image:
@@ -201,11 +201,11 @@
 }
 
 .hero-copy {
-  max-width: 520px;
+  max-width: 580px;
   position: relative;
   z-index: 2;
-  padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.5vw, 32px);
-  border-radius: 24px 56px 26px 52px;
+  padding: clamp(20px, 2.2vw, 30px) clamp(22px, 2.5vw, 34px);
+  border-radius: 26px 64px 28px 60px;
   background: linear-gradient(135deg, #fff3b0f2, #ffda58ed 55%, #ffbe2ef2);
   border: 2px solid #fff7cf;
   box-shadow:
@@ -220,9 +220,9 @@
   background: #fff8df;
   border: 1px solid #f6cf4d;
   border-radius: 99px;
-  padding: 9px 16px;
+  padding: 9px 17px;
   font-weight: 900;
-  font-size: clamp(0.84rem, 1.1vw, 0.98rem);
+  font-size: clamp(0.84rem, 1.12vw, 1rem);
   color: var(--green);
   box-shadow: 0 5px 0 #e99b1e35;
 }
@@ -230,10 +230,10 @@
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 4.1vw, 4.3rem);
+  font-size: clamp(2.4rem, 4.2vw, 4.5rem);
   line-height: 0.96;
   letter-spacing: -0.03em;
-  margin: 14px 0 12px;
+  margin: 15px 0 13px;
   color: var(--green);
   text-shadow:
     0 2px 16px rgba(255, 250, 222, 0.92),
@@ -300,7 +300,7 @@
 
 .hero-widget-wrap {
   position: relative;
-  width: clamp(260px, 28vw, 410px);
+  width: clamp(280px, 31vw, 440px);
   display: grid;
   place-items: center;
 }
@@ -308,7 +308,7 @@
 .hero-photo {
   width: 100%;
   aspect-ratio: 1 / 1;
-  border: 7px solid #fff6d6;
+  border: 8px solid #fff6d6;
   border-radius: 50%;
   object-fit: cover;
   box-shadow:
@@ -382,7 +382,7 @@
 }
 
 .section {
-  padding: 54px clamp(18px, 4.5vw, 68px);
+  padding: 60px clamp(18px, 4.5vw, 68px);
 }
 
 .section-head {
@@ -434,7 +434,7 @@
 
 .story-photo {
   width: 100%;
-  height: 265px;
+  height: 280px;
   object-fit: cover;
   border-radius: 26px;
   box-shadow: var(--shadow);
@@ -496,9 +496,9 @@
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 22px);
-  max-width: 1120px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  max-width: 960px;
   margin: auto;
 }
 
@@ -519,7 +519,7 @@
 }
 
 .product-img {
-  height: clamp(175px, 16vw, 210px);
+  height: clamp(195px, 18vw, 235px);
   width: 100%;
   object-fit: cover;
   display: block;
@@ -529,25 +529,25 @@
   object-fit: cover;
   object-position: center center;
   width: 100%;
-  height: clamp(175px, 16vw, 210px);
+  height: clamp(195px, 18vw, 235px);
 }
 
 .sticker {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 14px;
+  left: 14px;
   background: var(--orange);
   color: #fff;
-  border: 2px solid #fff2a4;
+  border: 3px solid #fff2a4;
   border-radius: 99px;
-  padding: 6px 12px;
-  font-size: 0.88rem;
+  padding: 8px 14px;
+  font-size: 0.94rem;
   font-weight: 900;
   transform: rotate(-8deg);
 }
 
 .product-body {
-  padding: clamp(14px, 1.8vw, 20px);
+  padding: clamp(18px, 2vw, 24px);
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -556,7 +556,7 @@
 .product h3 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.12rem, 1.35vw, 1.34rem);
+  font-size: clamp(1.2rem, 1.55vw, 1.52rem);
   line-height: 1.12;
   margin: 0 0 8px;
   color: var(--green);
@@ -621,7 +621,8 @@
   cursor: pointer;
 }
 
-.add:hover {
+.add:hover,
+.add.in-cart {
   background: var(--leaf);
 }
 
@@ -704,7 +705,7 @@
 
 .bulk-photo {
   width: 100%;
-  height: clamp(240px, 24vw, 330px);
+  height: clamp(220px, 21vw, 270px);
   object-fit: cover;
   object-position: center;
   border-radius: 20px;
@@ -806,26 +807,19 @@
 
 @media (max-width: 1180px) {
   .hero h1 {
-    font-size: clamp(2.35rem, 4.4vw, 3.8rem);
+    font-size: clamp(2.45rem, 5.1vw, 4.4rem);
   }
 
   .hero-art {
-    padding: 12px 16px;
+    padding: 16px 20px;
   }
 
   .hero-widget-wrap {
-    width: clamp(250px, 29vw, 360px);
+    width: clamp(265px, 32vw, 390px);
   }
 
   .cartbar {
     bottom: 74px;
-  }
-}
-
-@media (max-width: 959px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 840px;
   }
 }
 
@@ -1013,9 +1007,10 @@
   }
 
   .product h3 {
-    font-size: 0.96rem;
+    font-size: clamp(0.84rem, 3.6vw, 0.96rem);
     line-height: 1.15;
-    margin-bottom: 5px;
+    min-height: 2.3em;
+    margin-bottom: 4px;
   }
 
   .product p {
@@ -1040,19 +1035,25 @@
 
   .add {
     margin-top: 10px;
-    padding: 9px 8px;
-    font-size: 0.78rem;
+    padding: 9px 6px;
+    font-size: 0.74rem;
     border-radius: 10px;
   }
 
   .cartbar {
-    flex-wrap: wrap;
-    bottom: 74px;
-    padding: 14px 16px;
+    flex-wrap: nowrap;
+    bottom: 64px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    gap: 10px;
+    border-radius: 16px;
   }
 
   .cartbar button {
-    width: 100%;
+    width: auto;
+    white-space: nowrap;
+    padding: 9px 13px;
+    font-size: 0.8rem;
   }
 
   footer.bg-\[\#063c26\] {
