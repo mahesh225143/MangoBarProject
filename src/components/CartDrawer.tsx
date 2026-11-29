@@ -108,8 +108,8 @@ export function CartDrawer() {
                     Your cart is empty!
                   </h3>
                   <p className="mt-2 max-w-xs text-sm font-semibold text-[#526454]">
-                    Explore our Mango Madness Bowl, Thick Shake, Pure Mango Pulp, Matka Kulfi,
-                    and Melon Madness.
+                    Explore our Mango Mania, Mango Cloud Shake, Mango Matka Royale, and Musk
+                    Melon Madness.
                   </p>
                   <Link
                     to="/menu"

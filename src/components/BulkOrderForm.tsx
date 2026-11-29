@@ -17,12 +17,28 @@ export function BulkOrderForm() {
   const [eventDate, setEventDate] = useState('');
   const [guests, setGuests] = useState('');
   const [notes, setNotes] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+    const digitCount = trimmedPhone.replace(/\D/g, '').length;
+
+    if (trimmedName.length < 2) {
+      setFormError('Please enter your name.');
+      return;
+    }
+
+    if (!/^[0-9+\-\s()]+$/.test(trimmedPhone) || digitCount < 10 || digitCount > 15) {
+      setFormError('Please enter a valid 10 to 15 digit phone number.');
+      return;
+    }
+
+    setFormError(null);
     const message = buildBulkOrderMessage({
-      customerName: name,
-      phoneNumber: phone,
+      customerName: trimmedName,
+      phoneNumber: trimmedPhone,
       eventType,
       preferredDate: eventDate,
       guests,
@@ -68,24 +84,47 @@ export function BulkOrderForm() {
           />
         </div>
 
-        <form className="bulk-form" id="bulkForm" onSubmit={handleSubmit}>
+        <form className="bulk-form" id="bulkForm" onSubmit={handleSubmit} noValidate>
           <h3>BUILD MY MANGO MENU</h3>
+          <label className="sr-only" htmlFor="bname">
+            Your name
+          </label>
           <input
             id="bname"
+            type="text"
+            aria-label="Your name"
             placeholder="Your name"
             required
+            aria-invalid={Boolean(formError && name.trim().length < 2)}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (formError) setFormError(null);
+            }}
           />
+          <label className="sr-only" htmlFor="bphone">
+            Your contact number
+          </label>
           <input
             id="bphone"
-            placeholder="Your contact number"
+            type="tel"
+            inputMode="tel"
+            aria-label="Your contact number"
+            placeholder="Your contact number (e.g. +91 9876543210)"
             required
+            aria-invalid={Boolean(formError && phone.replace(/\D/g, '').length < 10)}
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (formError) setFormError(null);
+            }}
           />
+          <label className="sr-only" htmlFor="bevent">
+            Event type
+          </label>
           <select
             id="bevent"
+            aria-label="Event type"
             value={eventType}
             onChange={(e) => setEventType(e.target.value)}
           >
@@ -95,6 +134,9 @@ export function BulkOrderForm() {
               </option>
             ))}
           </select>
+          <label htmlFor="bdate" className="text-xs font-extrabold text-[#526454]">
+            Preferred Event Date
+          </label>
           <input
             id="bdate"
             type="date"
@@ -102,20 +144,45 @@ export function BulkOrderForm() {
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
           />
+          <label className="sr-only" htmlFor="bguests">
+            Number of guests
+          </label>
           <input
             id="bguests"
             type="number"
             min={1}
+            aria-label="Number of guests"
             placeholder="Number of guests"
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
           />
+          <label className="sr-only" htmlFor="bnotes">
+            Drinks, quantities or custom ideas
+          </label>
           <textarea
             id="bnotes"
+            aria-label="Drinks, quantities or custom ideas"
             placeholder="Drinks, quantities or custom ideas..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
           />
+          {formError && (
+            <p
+              id="bulk-error"
+              role="alert"
+              style={{
+                color: '#b91c1c',
+                background: '#fee2e2',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                fontSize: '0.9rem',
+                fontWeight: 800,
+                margin: 0,
+              }}
+            >
+              {formError}
+            </p>
+          )}
           <button type="submit">GET MY CUSTOM QUOTE ON WHATSAPP ↗</button>
           <small className="note" style={{ color: '#526454' }}>
             Your request opens in WhatsApp; no order is sent until you press Send.

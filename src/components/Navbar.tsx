@@ -27,10 +27,10 @@ export function Navbar() {
   };
 
   const navItems = [
-    { label: 'Home', hash: '#home' },
-    { label: 'Our Menu', hash: '#menu' },
-    { label: 'Bulk Orders', hash: '#bulk' },
-    { label: 'Our Story', hash: '#story' },
+    { label: 'Home', hash: '#home', href: '/#home' },
+    { label: 'Our Menu', hash: '#menu', href: '/#menu' },
+    { label: 'Bulk Orders', hash: '#bulk', href: '/#bulk' },
+    { label: 'Our Story', hash: '#story', href: '/#story' },
   ];
 
   return (
@@ -40,7 +40,7 @@ export function Navbar() {
         <div className="nav">
           <a
             className="brand"
-            href="#home"
+            href="/#home"
             onClick={(e) => {
               e.preventDefault();
               scrollToHash('#home');
@@ -53,7 +53,7 @@ export function Navbar() {
             {navItems.map((item) => (
               <a
                 key={item.hash}
-                href={item.hash}
+                href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToHash(item.hash);
@@ -85,7 +85,7 @@ export function Navbar() {
             {navItems.map((item) => (
               <a
                 key={item.hash}
-                href={item.hash}
+                href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToHash(item.hash);

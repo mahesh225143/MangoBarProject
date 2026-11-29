@@ -23,47 +23,36 @@ export interface CartContextValue {
   getItemQuantity: (productId: string) => number;
 }
 
-const CART_STORAGE_KEY = 'mango_bar_cart_v2';
+const LEGACY_CART_STORAGE_KEY = 'mango_bar_cart_v2';
 
 export const CartContext = createContext<CartContextValue | undefined>(undefined);
 
-function loadInitialCart(): CartItem[] {
-  try {
-    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as unknown;
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (entry): entry is CartItem =>
-        Boolean(
-          entry &&
-            typeof entry === 'object' &&
-            'product' in entry &&
-            'quantity' in entry &&
-            typeof entry.quantity === 'number' &&
-            entry.quantity > 0 &&
-            entry.product &&
-            typeof entry.product.id === 'string' &&
-            typeof entry.product.price === 'number'
-        )
-    );
-  } catch {
-    return [];
-  }
-}
-
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(loadInitialCart);
+  const [items, setItems] = useState<CartItem[]>([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [lastAddedProductId, setLastAddedProductId] = useState<string | null>(null);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      window.localStorage.removeItem(LEGACY_CART_STORAGE_KEY);
     } catch {
-      // Ignore storage quota errors cleanly
+      // Ignore storage access errors cleanly
     }
-  }, [items]);
+  }, []);
+
+  useEffect(() => {
+    if (items.length === 0) return;
+
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue =
+        'Refreshing will clear the items currently in your Mango Bar cart. Continue?';
+      return e.returnValue;
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [items.length]);
 
   const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);

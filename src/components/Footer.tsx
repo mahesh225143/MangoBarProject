@@ -19,7 +19,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#063c26] px-[clamp(18px,5vw,72px)] pt-12 pb-24 text-[#fff6d7]">
+    <footer className="relative z-[2] bg-[#063c26] px-[clamp(18px,5vw,72px)] pt-12 pb-24 text-[#fff6d7]">
       <div className="mx-auto max-w-[1300px]">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Left column: Brand & Story */}
@@ -55,7 +55,7 @@ export function Footer() {
             <ul className="mt-3.5 space-y-2.5 text-base font-bold text-[#f2f6e6]">
               <li>
                 <a
-                  href="#home"
+                  href="/#home"
                   onClick={(e) => {
                     e.preventDefault();
                     handleSectionLink('#home');
@@ -77,7 +77,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="#story"
+                  href="/#story"
                   onClick={(e) => {
                     e.preventDefault();
                     handleSectionLink('#story');
@@ -89,7 +89,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="#bulk"
+                  href="/#bulk"
                   onClick={(e) => {
                     e.preventDefault();
                     handleSectionLink('#bulk');

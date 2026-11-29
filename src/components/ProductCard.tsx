@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import type { Product } from '../data/products';
 import { useCart } from '../hooks/useCart';
 
@@ -7,9 +8,14 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { getItemQuantity, changeQuantityByDelta, addToCart } = useCart();
+  const navigate = useNavigate();
   const qty = getItemQuantity(product.id);
 
-  const handleAddProduct = () => {
+  const handleCardAction = () => {
+    if (qty > 0) {
+      navigate('/cart');
+      return;
+    }
     addToCart(product, 1);
   };
 
@@ -52,9 +58,9 @@ export function ProductCard({ product }: ProductCardProps) {
         <button
           type="button"
           className={qty > 0 ? 'add in-cart' : 'add'}
-          onClick={handleAddProduct}
+          onClick={handleCardAction}
         >
-          {qty > 0 ? `✓ IN CART (${qty}) · ADD +1` : '＋ ADD TO CART'}
+          {qty > 0 ? '✓ IN CART →' : '＋ ADD TO CART'}
         </button>
       </div>
     </article>

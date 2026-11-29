@@ -79,8 +79,8 @@ export function Cart() {
               No mango treats in your cart yet
             </h2>
             <p className="mt-2 max-w-md text-sm font-semibold text-[#526454]">
-              Head over to our menu to add Mango Madness Bowls, Thick Shakes, Pure Mango Pulp,
-              Matka Kulfi, or Melon Madness!
+              Head over to our menu to add Mango Mania, Mango Cloud Shake, Mango Matka Royale,
+              and Musk Melon Madness!
             </p>
             <Link
               to="/menu"
