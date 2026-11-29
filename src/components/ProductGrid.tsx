@@ -1,7 +1,7 @@
+import { useNavigate } from 'react-router-dom';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { useCart } from '../hooks/useCart';
-import { buildCartCheckoutMessage, openWhatsApp } from '../utils/whatsapp';
 
 interface ProductGridProps {
   showHeading?: boolean;
@@ -9,13 +9,14 @@ interface ProductGridProps {
 
 export function ProductGrid({ showHeading = true }: ProductGridProps) {
   const { items, totalItems, subtotal, openDrawer } = useCart();
+  const navigate = useNavigate();
 
-  const handleCheckout = () => {
+  const handleGoToCart = () => {
     if (items.length === 0) {
       window.alert('Add a mango favourite to your cart first!');
       return;
     }
-    openWhatsApp(buildCartCheckoutMessage(items));
+    navigate('/cart');
   };
 
   return (
@@ -53,8 +54,8 @@ export function ProductGrid({ showHeading = true }: ProductGridProps) {
             {totalItems} item{totalItems === 1 ? '' : 's'} • ₹{subtotal}
           </span>
         </div>
-        <button type="button" onClick={handleCheckout}>
-          ORDER ON WHATSAPP →
+        <button type="button" onClick={handleGoToCart}>
+          GO TO CART →
         </button>
       </div>
     </section>
