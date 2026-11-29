@@ -18,6 +18,8 @@ export function BulkOrderForm() {
   const [guests, setGuests] = useState('');
   const [notes, setNotes] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
+  const [nameInvalid, setNameInvalid] = useState(false);
+  const [phoneInvalid, setPhoneInvalid] = useState(false);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,16 +27,37 @@ export function BulkOrderForm() {
     const trimmedPhone = phone.trim();
     const digitCount = trimmedPhone.replace(/\D/g, '').length;
 
+    const missingFields: string[] = [];
+    if (!trimmedName) missingFields.push('Your name');
+    if (!trimmedPhone) missingFields.push('Your contact number');
+
+    if (missingFields.length > 0) {
+      setNameInvalid(!trimmedName);
+      setPhoneInvalid(!trimmedPhone);
+      setFormError(
+        missingFields.length === 2
+          ? 'Please fill the mandatory fields: Your name and Your contact number.'
+          : `Please fill the mandatory field: ${missingFields[0]}.`
+      );
+      return;
+    }
+
     if (trimmedName.length < 2) {
-      setFormError('Please enter your name.');
+      setNameInvalid(true);
+      setPhoneInvalid(false);
+      setFormError('Please enter a valid name (at least 2 characters).');
       return;
     }
 
     if (!/^[0-9+\-\s()]+$/.test(trimmedPhone) || digitCount < 10 || digitCount > 15) {
-      setFormError('Please enter a valid 10 to 15 digit phone number.');
+      setNameInvalid(false);
+      setPhoneInvalid(true);
+      setFormError('Please enter a valid 10 to 15 digit contact number.');
       return;
     }
 
+    setNameInvalid(false);
+    setPhoneInvalid(false);
     setFormError(null);
     const message = buildBulkOrderMessage({
       customerName: trimmedName,
@@ -86,36 +109,40 @@ export function BulkOrderForm() {
 
         <form className="bulk-form" id="bulkForm" onSubmit={handleSubmit} noValidate>
           <h3>BUILD MY MANGO MENU</h3>
-          <label className="sr-only" htmlFor="bname">
-            Your name
+          <label htmlFor="bname" className="text-xs font-extrabold text-[#173b27]">
+            Your name <span className="text-[#dc2626]" aria-hidden="true">*</span>
           </label>
           <input
             id="bname"
             type="text"
             aria-label="Your name"
-            placeholder="Your name"
+            placeholder="Your name *"
             required
-            aria-invalid={Boolean(formError && name.trim().length < 2)}
+            aria-invalid={nameInvalid}
+            style={nameInvalid ? { borderColor: '#dc2626' } : undefined}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
+              setNameInvalid(false);
               if (formError) setFormError(null);
             }}
           />
-          <label className="sr-only" htmlFor="bphone">
-            Your contact number
+          <label htmlFor="bphone" className="text-xs font-extrabold text-[#173b27]">
+            Your contact number <span className="text-[#dc2626]" aria-hidden="true">*</span>
           </label>
           <input
             id="bphone"
             type="tel"
             inputMode="tel"
             aria-label="Your contact number"
-            placeholder="Your contact number (e.g. +91 9876543210)"
+            placeholder="Your contact number (e.g. +91 9876543210) *"
             required
-            aria-invalid={Boolean(formError && phone.replace(/\D/g, '').length < 10)}
+            aria-invalid={phoneInvalid}
+            style={phoneInvalid ? { borderColor: '#dc2626' } : undefined}
             value={phone}
             onChange={(e) => {
               setPhone(e.target.value);
+              setPhoneInvalid(false);
               if (formError) setFormError(null);
             }}
           />

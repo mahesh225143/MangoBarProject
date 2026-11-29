@@ -739,6 +739,10 @@
   font-size: 1.78rem;
 }
 
+.bulk-form label {
+  margin-bottom: -7px;
+}
+
 .bulk-form input,
 .bulk-form select,
 .bulk-form textarea {
