@@ -38,6 +38,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage access errors cleanly
     }
+
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        setItems([]);
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
   }, []);
 
   useEffect(() => {
