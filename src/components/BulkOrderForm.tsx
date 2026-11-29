@@ -34,37 +34,39 @@ export function BulkOrderForm() {
   return (
     <section className="section bulk" id="bulk">
       <div className="bulk-inner">
-        <div>
-          <span className="kicker" style={{ color: '#ffcf2d' }}>
-            Big plans? Bigger mango energy.
-          </span>
-          <h2>GOT A MANGO-SIZED CELEBRATION? 🎉</h2>
-          <p>
-            You bring the people. We&apos;ll bring the mango madness! Tell us about your
-            birthday, wedding, office party, or special event and we&apos;ll help you customise
-            your mango menu.
-          </p>
-          <div className="badges">
-            <span className="badge" style={{ color: '#075b35' }}>
-              🎂 Birthdays
+        <div className="bulk-info">
+          <div>
+            <span className="kicker" style={{ color: '#ffcf2d' }}>
+              Big plans? Bigger mango energy.
             </span>
-            <span className="badge" style={{ color: '#075b35' }}>
-              💍 Weddings
-            </span>
-            <span className="badge" style={{ color: '#075b35' }}>
-              🏢 Corporate
-            </span>
-            <span className="badge" style={{ color: '#075b35' }}>
-              🎉 Events
-            </span>
+            <h2>GOT A MANGO-SIZED CELEBRATION? 🎉</h2>
+            <p>
+              You bring the people. We&apos;ll bring the mango madness! Tell us about your
+              birthday, wedding, office party, or special event and we&apos;ll help you customise
+              your mango menu.
+            </p>
+            <div className="badges">
+              <span className="badge" style={{ color: '#075b35' }}>
+                🎂 Birthdays
+              </span>
+              <span className="badge" style={{ color: '#075b35' }}>
+                💍 Weddings
+              </span>
+              <span className="badge" style={{ color: '#075b35' }}>
+                🏢 Corporate
+              </span>
+              <span className="badge" style={{ color: '#075b35' }}>
+                🎉 Events
+              </span>
+            </div>
           </div>
-        </div>
 
-        <img
-          className="bulk-photo"
-          src={bulkPhoto}
-          alt="Mango drinks arranged for a celebration"
-        />
+          <img
+            className="bulk-photo"
+            src={bulkPhoto}
+            alt="Mango drinks arranged for a celebration"
+          />
+        </div>
 
         <form className="bulk-form" id="bulkForm" onSubmit={handleSubmit}>
           <h3>BUILD MY MANGO MENU</h3>

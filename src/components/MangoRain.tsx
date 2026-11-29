@@ -18,13 +18,16 @@ export function MangoRain() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
 
-    const generated: FallPiece[] = Array.from({ length: 34 }, (_, idx) => ({
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 12 : 34;
+
+    const generated: FallPiece[] = Array.from({ length: count }, (_, idx) => ({
       id: idx,
       glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-      left: `${Math.random() * 100}%`,
-      fontSize: `${22 + Math.random() * 28}px`,
-      animationDelay: `${Math.random() * 1.8}s`,
-      animationDuration: `${3.5 + Math.random() * 2.5}s`,
+      left: `${isMobile ? 6 + Math.random() * 88 : Math.random() * 100}%`,
+      fontSize: `${(isMobile ? 18 : 22) + Math.random() * (isMobile ? 16 : 28)}px`,
+      animationDelay: `${isMobile ? idx * 0.28 : Math.random() * 1.8}s`,
+      animationDuration: `${(isMobile ? 4.2 : 3.5) + Math.random() * 2.4}s`,
     }));
 
     setPieces(generated);
