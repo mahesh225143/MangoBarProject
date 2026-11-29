@@ -777,24 +777,6 @@
   margin-bottom: 5px;
 }
 
-.footer {
-  background: #063c26;
-  color: #fff6d7;
-  padding: 36px clamp(18px, 5vw, 72px);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  font-size: 1.04rem;
-}
-
-.footer strong {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.8rem;
-  color: #ffcb2e;
-}
-
 .wa-float {
   position: fixed;
   right: 16px;

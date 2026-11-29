@@ -16,8 +16,8 @@ export interface SiteConfig {
 export const SITE_CONFIG: SiteConfig = {
   brandName: 'MANGO BAR',
   instagramHandle: 'THE MANGO BAR',
-  instagramUrl: 'https://www.instagram.com/',
-  tagline: 'Limited Time - Beat the Heat with a Mango Treat',
+  instagramUrl: 'https://www.instagram.com/tha_mango_bar?hvrq=dWs1eWo1aHQzN3p0',
+  tagline: 'Limited Time – Beat the Heat with a Mango Treat',
   mainHeadline: "NOT JUST MANGOES. IT'S MANGO MADNESS!",
   whatsappDisplayNumber: '+91 9381261779',
   whatsappUrlNumber: '919381261779',
