@@ -9,7 +9,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
     >
-      ☏ WhatsApp Mango Bar
+      ☏ WhatsApp<span className="wa-long"> Mango Bar</span>
     </a>
   );
 }

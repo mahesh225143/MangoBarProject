@@ -288,12 +288,12 @@
   min-height: auto;
   display: grid;
   place-items: center;
-  padding: clamp(16px, 2.5vw, 28px) clamp(28px, 4.5vw, 72px);
+  padding: clamp(16px, 2vw, 28px) clamp(24px, 3.5vw, 56px);
 }
 
 .hero-widget-wrap {
   position: relative;
-  width: clamp(240px, 29vw, 460px);
+  width: clamp(290px, 33vw, 500px);
   display: grid;
   place-items: center;
 }
@@ -821,11 +821,11 @@
   }
 
   .hero-art {
-    padding: 20px 36px 20px 24px;
+    padding: 20px 32px 20px 24px;
   }
 
   .hero-widget-wrap {
-    width: clamp(230px, 28vw, 370px);
+    width: clamp(265px, 31vw, 410px);
   }
 
   .cartbar {
@@ -867,11 +867,11 @@
   }
 
   .hero-art {
-    padding: 12px 20px 24px;
+    padding: 12px 20px 22px;
   }
 
   .hero-widget-wrap {
-    width: clamp(215px, 38vw, 285px);
+    width: clamp(275px, 44vw, 338px);
   }
 
   .tag-one {
@@ -955,25 +955,37 @@
   }
 
   .hero-art {
-    padding: 10px 14px 18px;
+    padding: 14px 12px 24px;
   }
 
   .hero-widget-wrap {
-    width: min(54vw, 215px);
+    width: min(76vw, 305px);
   }
 
   .tag-one {
-    left: -12px;
+    right: -10px;
+    left: auto;
     top: -14px;
     padding: 8px 12px;
     font-size: 0.82rem;
   }
 
   .tag-two {
-    right: -12px;
+    left: -8px;
+    right: auto;
     bottom: -14px;
     padding: 8px 14px;
     font-size: 0.82rem;
+  }
+
+  .wa-float {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+  }
+
+  .wa-long {
+    display: none;
   }
 
   .products {
