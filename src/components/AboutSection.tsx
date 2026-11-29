@@ -16,10 +16,12 @@ export function AboutSection() {
             centre stage—we focus on farm-sourced mangoes and hygienic preparation to bring you
             a delicious mango experience in every serving.
           </p>
-          <div className="badges">
-            <span className="badge">🥭 Farm-sourced mangoes</span>
-            <span className="badge">✨ Hygienically prepared</span>
-            <span className="badge">❤️ Made for mango lovers</span>
+          <div className="story-flow" aria-label="Our mango process flow">
+            <span className="badge flow-step">🥭 Farm-sourced mangoes</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="badge flow-step">✨ Hygienically prepared</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="badge flow-step">❤️ Made for mango lovers</span>
           </div>
         </div>
 

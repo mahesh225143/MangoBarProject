@@ -165,8 +165,8 @@
   display: flex;
   align-items: center;
   background-image:
-    radial-gradient(ellipse at 25% 50%, rgba(255, 244, 178, 0.72) 0, rgba(255, 244, 178, 0.25) 55%, transparent 80%),
-    linear-gradient(135deg, rgba(255, 244, 178, 0.48), rgba(255, 200, 48, 0.34) 55%, rgba(255, 157, 36, 0.44)),
+    radial-gradient(ellipse at 32% 48%, rgba(255, 249, 218, 0.56) 0, rgba(255, 244, 196, 0.34) 55%, rgba(255, 232, 148, 0.24) 100%),
+    linear-gradient(135deg, rgba(255, 248, 214, 0.36), rgba(255, 224, 118, 0.24) 55%, rgba(255, 194, 58, 0.30)),
     url('./assets/ref/mango-theme-bg.jpg');
   background-size: cover;
   background-position: center center;
@@ -222,12 +222,18 @@
   letter-spacing: -0.035em;
   margin: 22px 0 18px;
   color: var(--green);
+  text-shadow:
+    0 2px 16px rgba(255, 250, 222, 0.92),
+    0 1px 4px rgba(255, 248, 214, 0.95);
 }
 
 .hero h1 em {
   font-style: normal;
-  color: var(--orange);
-  text-shadow: 2px 3px 0 #fff2a2;
+  color: #e64a12;
+  text-shadow:
+    2px 3px 0 #fff8d6,
+    -1px -1px 0 rgba(255, 250, 224, 0.9),
+    0 3px 16px rgba(255, 250, 224, 0.96);
 }
 
 .hero p {
@@ -235,6 +241,8 @@
   line-height: 1.65;
   max-width: 680px;
   font-weight: 800;
+  color: #0e331f;
+  text-shadow: 0 1px 12px rgba(255, 250, 222, 0.95);
 }
 
 .actions {
@@ -394,12 +402,7 @@
 }
 
 .story-section {
-  background-image:
-    linear-gradient(rgba(255, 253, 244, 0.78), rgba(255, 253, 244, 0.82)),
-    url('./assets/ref/mango-theme-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: #fffdf4;
 }
 
 .story {
@@ -434,6 +437,36 @@
   margin-top: 20px;
 }
 
+.story-flow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  width: min(100%, 340px);
+}
+
+.story-flow .flow-step {
+  width: 100%;
+  text-align: center;
+}
+
+.flow-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  background: var(--orange);
+  color: white;
+  font-weight: 900;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 10px #f15a2433;
+  flex-shrink: 0;
+  transform: rotate(90deg);
+}
+
 .badge {
   background: #fff0ae;
   border: 1px solid #f1d26b;
@@ -444,12 +477,7 @@
 }
 
 .menu {
-  background-image:
-    linear-gradient(rgba(255, 246, 213, 0.76), rgba(255, 239, 183, 0.80)),
-    url('./assets/ref/mango-theme-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: linear-gradient(180deg, #fff6d5, #ffefb7);
 }
 
 .products {
@@ -617,12 +645,7 @@
 }
 
 .bulk {
-  background-image:
-    linear-gradient(rgba(7, 91, 53, 0.88), rgba(6, 76, 45, 0.92)),
-    url('./assets/ref/mango-theme-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: var(--green);
   color: white;
   position: relative;
   overflow: hidden;
@@ -1006,6 +1029,10 @@
 
   footer.bg-\[\#063c26\] {
     padding-bottom: 84px;
+  }
+
+  .story-flow {
+    width: 100%;
   }
 }
 
