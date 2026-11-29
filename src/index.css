@@ -161,7 +161,7 @@
   position: relative;
   isolation: isolate;
   min-height: auto;
-  padding: clamp(32px, 4vw, 56px) clamp(20px, 4.5vw, 72px);
+  padding: clamp(32px, 4vw, 56px) clamp(24px, 5vw, 96px);
   display: flex;
   align-items: center;
   background-image:
@@ -175,13 +175,12 @@
 }
 
 .hero-inner {
-  max-width: 1320px;
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(20px, 2.5vw, 36px);
+  gap: clamp(20px, 3vw, 48px);
 }
 
 .hero:after {
@@ -289,6 +288,7 @@
   min-height: auto;
   display: grid;
   place-items: center;
+  justify-self: end;
   padding: 12px 16px 20px;
 }
 
@@ -850,6 +850,7 @@
   }
 
   .hero-art {
+    justify-self: center;
     padding: 8px 20px 30px;
   }
 
