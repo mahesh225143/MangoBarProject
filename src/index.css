@@ -178,9 +178,9 @@
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
   align-items: center;
-  gap: clamp(24px, 3.5vw, 52px);
+  gap: clamp(20px, 2.5vw, 40px);
 }
 
 .hero:after {
@@ -288,12 +288,12 @@
   min-height: auto;
   display: grid;
   place-items: center;
-  padding: clamp(16px, 2vw, 28px) clamp(24px, 3.5vw, 56px);
+  padding: clamp(8px, 1.5vw, 18px) clamp(16px, 2.5vw, 32px) clamp(32px, 4vw, 56px);
 }
 
 .hero-widget-wrap {
   position: relative;
-  width: clamp(290px, 33vw, 500px);
+  width: clamp(320px, 40vw, 590px);
   display: grid;
   place-items: center;
 }
@@ -324,15 +324,15 @@
 }
 
 .tag-one {
-  right: calc(100% - 54px);
-  top: -22px;
+  right: calc(100% - 108px);
+  top: -10px;
   transform: rotate(-8deg);
 }
 
 .tag-two {
   left: auto;
-  right: -28px;
-  bottom: -16px;
+  right: -10px;
+  bottom: 8px;
   transform: rotate(6deg);
   background: var(--green);
   color: white;
@@ -821,11 +821,11 @@
   }
 
   .hero-art {
-    padding: 20px 32px 20px 24px;
+    padding: 16px 20px;
   }
 
   .hero-widget-wrap {
-    width: clamp(265px, 31vw, 410px);
+    width: clamp(295px, 37vw, 460px);
   }
 
   .cartbar {
@@ -867,11 +867,11 @@
   }
 
   .hero-art {
-    padding: 12px 20px 22px;
+    padding: 8px 20px 30px;
   }
 
   .hero-widget-wrap {
-    width: clamp(275px, 44vw, 338px);
+    width: clamp(300px, 46vw, 355px);
   }
 
   .tag-one {
@@ -959,7 +959,7 @@
   }
 
   .hero-widget-wrap {
-    width: min(76vw, 305px);
+    width: min(82vw, 325px);
   }
 
   .tag-one {
