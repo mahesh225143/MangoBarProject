@@ -51,7 +51,8 @@ export function ProductGrid({ showHeading = true }: ProductGridProps) {
           <strong>🛒 YOUR MANGO CART</strong>
           <br />
           <span id="cartSummary">
-            {totalItems} item{totalItems === 1 ? '' : 's'} • ₹{subtotal}
+            {totalItems} item{totalItems === 1 ? '' : 's'} • ₹{subtotal} (+ Rapido
+            delivery)
           </span>
         </div>
         <button type="button" onClick={handleGoToCart}>

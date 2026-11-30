@@ -8,6 +8,10 @@ export interface SiteConfig {
   whatsappUrlNumber: string;
   defaultWhatsAppMessage: string;
   currencySymbol: string;
+  upiId: string;
+  upiPayeeName: string;
+  deliveryFee: number;
+  deliveryFeeLabel: string;
   location: string | null;
   businessHours: string | null;
   mapsUrl: string | null;
@@ -24,6 +28,10 @@ export const SITE_CONFIG: SiteConfig = {
   defaultWhatsAppMessage:
     "Hey Mango Bar! 🥭💛 I'm craving something sweet, creamy & refreshing! Can't wait to enjoy some of your delicious Mango Bar treats. Let's make my day sweeter! I'd love to place an order! 😋",
   currencySymbol: '₹',
+  upiId: '7032016215-2@ybl',
+  upiPayeeName: 'MANGO BAR',
+  deliveryFee: 0,
+  deliveryFeeLabel: 'Paid directly to Rapido rider',
   location: null,
   businessHours: null,
   mapsUrl: null,

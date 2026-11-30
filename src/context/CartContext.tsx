@@ -1,15 +1,45 @@
 import React, { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import type { Product } from '../data/products';
+import { SITE_CONFIG } from '../data/siteConfig';
 
 export interface CartItem {
   product: Product;
   quantity: number;
 }
 
+export interface UpiPaymentRecord {
+  status: 'done';
+  orderRef: string;
+  utr: string;
+  amount: number;
+  hasScreenshot?: boolean;
+  paidAt: string;
+}
+
+export interface DeliveryDetails {
+  customerName: string;
+  phoneNumber: string;
+  address: string;
+  landmark: string;
+  instructions: string;
+}
+
+export const EMPTY_DELIVERY_DETAILS: DeliveryDetails = {
+  customerName: '',
+  phoneNumber: '',
+  address: '',
+  landmark: '',
+  instructions: '',
+};
+
 export interface CartContextValue {
   items: CartItem[];
   totalItems: number;
   subtotal: number;
+  deliveryFee: number;
+  total: number;
+  upiPayment: UpiPaymentRecord | null;
+  deliveryDetails: DeliveryDetails;
   isDrawerOpen: boolean;
   lastAddedProductId: string | null;
   openDrawer: () => void;
@@ -21,6 +51,16 @@ export interface CartContextValue {
   changeQuantityByDelta: (product: Product, delta: number) => void;
   clearCart: () => void;
   getItemQuantity: (productId: string) => number;
+  setDeliveryDetails: (
+    updater: DeliveryDetails | ((prev: DeliveryDetails) => DeliveryDetails)
+  ) => void;
+  markUpiPaymentDone: (details: {
+    orderRef: string;
+    utr: string;
+    amount: number;
+    hasScreenshot?: boolean;
+  }) => void;
+  resetUpiPayment: () => void;
 }
 
 const LEGACY_CART_STORAGE_KEY = 'mango_bar_cart_v2';
@@ -31,6 +71,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [lastAddedProductId, setLastAddedProductId] = useState<string | null>(null);
+  const [upiPayment, setUpiPayment] = useState<UpiPaymentRecord | null>(null);
+  const [deliveryDetails, setDeliveryDetails] = useState<DeliveryDetails>(
+    EMPTY_DELIVERY_DETAILS
+  );
 
   useEffect(() => {
     try {
@@ -42,6 +86,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const handlePageShow = (e: PageTransitionEvent) => {
       if (e.persisted) {
         setItems([]);
+        setUpiPayment(null);
       }
     };
     window.addEventListener('pageshow', handlePageShow);
@@ -79,10 +124,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { product, quantity }];
     });
+    setUpiPayment(null);
     setLastAddedProductId(product.id);
   }, []);
 
   const updateQuantity = useCallback((productId: string, quantity: number) => {
+    setUpiPayment(null);
     if (quantity <= 0) {
       setItems((prev) => prev.filter((item) => item.product.id !== productId));
       return;
@@ -95,6 +142,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const changeQuantityByDelta = useCallback((product: Product, delta: number) => {
+    setUpiPayment(null);
     setItems((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       const currentQty = existing ? existing.quantity : 0;
@@ -118,11 +166,44 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [lastAddedProductId]);
 
   const removeFromCart = useCallback((productId: string) => {
+    setUpiPayment(null);
     setItems((prev) => prev.filter((item) => item.product.id !== productId));
   }, []);
 
   const clearCart = useCallback(() => {
     setItems([]);
+    setUpiPayment(null);
+  }, []);
+
+  const markUpiPaymentDone = useCallback(
+    ({
+      orderRef,
+      utr,
+      amount,
+      hasScreenshot,
+    }: {
+      orderRef: string;
+      utr: string;
+      amount: number;
+      hasScreenshot?: boolean;
+    }) => {
+      setUpiPayment({
+        status: 'done',
+        orderRef,
+        utr: utr.trim(),
+        amount,
+        hasScreenshot,
+        paidAt: new Date().toLocaleTimeString('en-IN', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+      });
+    },
+    []
+  );
+
+  const resetUpiPayment = useCallback(() => {
+    setUpiPayment(null);
   }, []);
 
   const getItemQuantity = useCallback(
@@ -141,11 +222,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [items]
   );
 
+  const deliveryFee = items.length > 0 ? SITE_CONFIG.deliveryFee : 0;
+  const total = subtotal + deliveryFee;
+
   const value = useMemo<CartContextValue>(
     () => ({
       items,
       totalItems,
       subtotal,
+      deliveryFee,
+      total,
+      upiPayment,
+      deliveryDetails,
       isDrawerOpen,
       lastAddedProductId,
       openDrawer,
@@ -157,11 +245,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       changeQuantityByDelta,
       clearCart,
       getItemQuantity,
+      setDeliveryDetails,
+      markUpiPaymentDone,
+      resetUpiPayment,
     }),
     [
       items,
       totalItems,
       subtotal,
+      deliveryFee,
+      total,
+      upiPayment,
+      deliveryDetails,
       isDrawerOpen,
       lastAddedProductId,
       openDrawer,
@@ -173,6 +268,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       changeQuantityByDelta,
       clearCart,
       getItemQuantity,
+      markUpiPaymentDone,
+      resetUpiPayment,
     ]
   );
 

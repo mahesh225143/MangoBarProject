@@ -3,12 +3,17 @@ import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
+  MapPin,
   MessageCircle,
   Minus,
   Plus,
+  QrCode,
   ShoppingCart,
   Trash2,
 } from 'lucide-react';
+import { UpiPaymentModal } from '../components/UpiPaymentModal';
+import { SITE_CONFIG } from '../data/siteConfig';
 import { useCart } from '../hooks/useCart';
 import { formatCardPrice, formatCurrency } from '../utils/formatCurrency';
 import { buildCartCheckoutMessage, openWhatsApp } from '../utils/whatsapp';
@@ -18,12 +23,18 @@ export function Cart() {
     items,
     totalItems,
     subtotal,
+    deliveryFee,
+    total,
+    upiPayment,
+    deliveryDetails,
+    setDeliveryDetails,
     updateQuantity,
     removeFromCart,
     clearCart,
   } = useCart();
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isUpiOpen, setIsUpiOpen] = useState(false);
 
   useEffect(() => {
     document.title = 'Your Cart | MANGO BAR';
@@ -34,12 +45,57 @@ export function Cart() {
     if (items.length > 0) setErrorMessage(null);
   }, [items.length]);
 
+  const validateDeliveryDetails = (): boolean => {
+    const name = deliveryDetails.customerName.trim();
+    const phone = deliveryDetails.phoneNumber.trim();
+    const address = deliveryDetails.address.trim();
+    const digitCount = phone.replace(/\D/g, '').length;
+
+    if (!name || !phone || !address) {
+      setErrorMessage(
+        'Please fill your Name, Phone Number, and Delivery Address before ordering.'
+      );
+      return false;
+    }
+
+    if (!/^[0-9+\-\s()]+$/.test(phone) || digitCount < 10 || digitCount > 15) {
+      setErrorMessage('Please enter a valid 10 to 15 digit contact number.');
+      return false;
+    }
+
+    setErrorMessage(null);
+    return true;
+  };
+
   const handleWhatsAppCheckout = () => {
     if (items.length === 0) {
       setErrorMessage('Your cart is empty. Add your favourite mango treats first!');
       return;
     }
-    openWhatsApp(buildCartCheckoutMessage(items));
+    if (!validateDeliveryDetails()) return;
+
+    openWhatsApp(
+      buildCartCheckoutMessage(items, {
+        deliveryDetails,
+        ...(upiPayment?.status === 'done'
+          ? {
+              orderRef: upiPayment.orderRef,
+              upiPaid: true,
+              utr: upiPayment.utr,
+              hasScreenshot: upiPayment.hasScreenshot,
+            }
+          : {}),
+      })
+    );
+  };
+
+  const handleOpenUpi = () => {
+    if (items.length === 0) {
+      setErrorMessage('Your cart is empty. Add your favourite mango treats first!');
+      return;
+    }
+    if (!validateDeliveryDetails()) return;
+    setIsUpiOpen(true);
   };
 
   return (
@@ -92,7 +148,7 @@ export function Cart() {
           </div>
         ) : (
           <div className="mt-8 grid gap-8 lg:grid-cols-12">
-            {/* Cart Items */}
+            {/* Cart Items & Delivery Details */}
             <div className="space-y-4 lg:col-span-7">
               {items.map((item) => {
                 const unitLabel = formatCardPrice(item.product.price);
@@ -167,6 +223,140 @@ export function Cart() {
                   </div>
                 );
               })}
+
+              {/* Delivery Details Form (Swiggy / Zomato style) */}
+              <div className="card-shadow rounded-[22px] border border-[#f2e4b7] bg-[#fffdf6] p-5">
+                <div className="flex items-center gap-2.5 border-b border-[#f1d26b] pb-3.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f15a24] text-white">
+                    <MapPin className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="font-display text-lg font-black text-[#075b35]">
+                      DELIVERY DETAILS
+                    </h2>
+                    <p className="text-xs font-bold text-[#526454]">
+                      Where should we deliver your Mango Bar order?
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="cart-name"
+                      className="block text-xs font-extrabold text-[#173b27]"
+                    >
+                      Full Name <span className="text-[#dc2626]">*</span>
+                    </label>
+                    <input
+                      id="cart-name"
+                      type="text"
+                      placeholder="Your name"
+                      value={deliveryDetails.customerName}
+                      onChange={(e) => {
+                        setErrorMessage(null);
+                        setDeliveryDetails((prev) => ({
+                          ...prev,
+                          customerName: e.target.value,
+                        }));
+                      }}
+                      className="mt-1 w-full rounded-xl border border-[#e7d9a7] bg-white px-3 py-2.5 text-sm font-bold text-[#173b27]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="cart-phone"
+                      className="block text-xs font-extrabold text-[#173b27]"
+                    >
+                      Phone Number <span className="text-[#dc2626]">*</span>
+                    </label>
+                    <input
+                      id="cart-phone"
+                      type="tel"
+                      inputMode="tel"
+                      placeholder="e.g. 9876543210"
+                      value={deliveryDetails.phoneNumber}
+                      onChange={(e) => {
+                        setErrorMessage(null);
+                        setDeliveryDetails((prev) => ({
+                          ...prev,
+                          phoneNumber: e.target.value,
+                        }));
+                      }}
+                      className="mt-1 w-full rounded-xl border border-[#e7d9a7] bg-white px-3 py-2.5 text-sm font-bold text-[#173b27]"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="cart-address"
+                      className="block text-xs font-extrabold text-[#173b27]"
+                    >
+                      Complete Delivery Address (House/Flat, Building, Street){' '}
+                      <span className="text-[#dc2626]">*</span>
+                    </label>
+                    <textarea
+                      id="cart-address"
+                      rows={2}
+                      placeholder="Flat / House No., Apartment, Street, Area..."
+                      value={deliveryDetails.address}
+                      onChange={(e) => {
+                        setErrorMessage(null);
+                        setDeliveryDetails((prev) => ({
+                          ...prev,
+                          address: e.target.value,
+                        }));
+                      }}
+                      className="mt-1 w-full rounded-xl border border-[#e7d9a7] bg-white px-3 py-2.5 text-sm font-bold text-[#173b27]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="cart-landmark"
+                      className="block text-xs font-extrabold text-[#526454]"
+                    >
+                      Landmark / Area (optional)
+                    </label>
+                    <input
+                      id="cart-landmark"
+                      type="text"
+                      placeholder="Near metro, temple, gate..."
+                      value={deliveryDetails.landmark}
+                      onChange={(e) =>
+                        setDeliveryDetails((prev) => ({
+                          ...prev,
+                          landmark: e.target.value,
+                        }))
+                      }
+                      className="mt-1 w-full rounded-xl border border-[#e7d9a7] bg-white px-3 py-2.5 text-sm font-bold text-[#173b27]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="cart-instructions"
+                      className="block text-xs font-extrabold text-[#526454]"
+                    >
+                      Delivery Instructions (optional)
+                    </label>
+                    <input
+                      id="cart-instructions"
+                      type="text"
+                      placeholder="Call on arrival, leave at gate..."
+                      value={deliveryDetails.instructions}
+                      onChange={(e) =>
+                        setDeliveryDetails((prev) => ({
+                          ...prev,
+                          instructions: e.target.value,
+                        }))
+                      }
+                      className="mt-1 w-full rounded-xl border border-[#e7d9a7] bg-white px-3 py-2.5 text-sm font-bold text-[#173b27]"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Summary */}
@@ -192,11 +382,44 @@ export function Cart() {
                       {formatCurrency(subtotal)}
                     </span>
                   </div>
+                  <div className="flex justify-between gap-2 font-bold text-[#526454]">
+                    <span>Delivery Fee</span>
+                    <span className="text-right font-black text-[#f15a24]">
+                      {deliveryFee > 0
+                        ? formatCurrency(deliveryFee)
+                        : SITE_CONFIG.deliveryFeeLabel}
+                    </span>
+                  </div>
                   <div className="flex justify-between border-t border-[#f1d26b] pt-3 text-base font-black text-[#075b35]">
-                    <span>Total</span>
-                    <span>{formatCurrency(subtotal)}</span>
+                    <span>Total (Items)</span>
+                    <span>{formatCurrency(total)}</span>
                   </div>
                 </div>
+
+                {upiPayment?.status === 'done' ? (
+                  <div
+                    role="status"
+                    className="mt-4 rounded-2xl border-2 border-[#16a45c] bg-[#ecfdf3] p-3.5 text-xs text-[#075b35]"
+                  >
+                    <div className="flex items-center gap-2 font-black">
+                      <CheckCircle2 className="h-4 w-4 text-[#16a45c]" aria-hidden="true" />
+                      <span>PAYMENT DONE ✓</span>
+                    </div>
+                    <p className="mt-1 font-semibold">
+                      Paid {formatCurrency(upiPayment.amount)} to{' '}
+                      <strong>{SITE_CONFIG.upiId}</strong> (Ref: {upiPayment.orderRef}
+                      {upiPayment.utr ? ` • UTR: ${upiPayment.utr}` : ''}) at{' '}
+                      {upiPayment.paidAt}.
+                    </p>
+                  </div>
+                ) : (
+                  <div
+                    role="status"
+                    className="mt-4 rounded-2xl border border-[#f1d26b] bg-[#fff9e5] p-3 text-xs font-bold text-[#7c4a03]"
+                  >
+                    Payment Status: <strong>Payment Not Done Yet</strong>
+                  </div>
+                )}
 
                 {errorMessage && (
                   <p
@@ -207,25 +430,50 @@ export function Cart() {
                   </p>
                 )}
 
+                {/* Primary Checkout Option */}
                 <button
                   type="button"
                   onClick={handleWhatsAppCheckout}
                   className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16a45c] px-6 py-4 text-sm font-black text-white shadow-md transition hover:bg-[#13834c] active:scale-[0.99]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  ORDER ON WHATSAPP ↗
+                  {upiPayment?.status === 'done'
+                    ? 'SEND PAID ORDER ON WHATSAPP ↗'
+                    : 'ORDER ON WHATSAPP ↗'}
+                </button>
+
+                {/* Secondary Checkout Option: Direct UPI */}
+                <button
+                  type="button"
+                  onClick={handleOpenUpi}
+                  className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#075b35] bg-white px-6 py-3.5 text-xs font-black text-[#075b35] transition hover:bg-[#fff0ae]"
+                >
+                  {upiPayment?.status === 'done' ? (
+                    <>
+                      <CheckCircle2 className="h-4 w-4 text-[#16a45c]" aria-hidden="true" />
+                      PAYMENT DONE ✓ (VIEW UPI RECEIPT)
+                    </>
+                  ) : (
+                    <>
+                      <QrCode className="h-4 w-4" aria-hidden="true" />
+                      PAY VIA UPI ({SITE_CONFIG.upiId})
+                    </>
+                  )}
                 </button>
 
                 <div className="mt-4 rounded-2xl bg-[#fff0ae] p-3.5 text-xs leading-relaxed font-semibold text-[#075b35]">
-                  <strong>How checkout works:</strong> Clicking <em>ORDER ON WHATSAPP</em>{' '}
-                  opens our chat with your itemised order. Send the message to receive
-                  confirmation from our team.
+                  <strong>How checkout works:</strong> Fill your delivery details, then order
+                  on WhatsApp (primary) or pay your item total directly via UPI (secondary)
+                  and attach your payment screenshot in WhatsApp. Delivery charges are paid
+                  directly to the Rapido rider upon delivery.
                 </div>
               </div>
             </div>
           </div>
         )}
       </div>
+
+      <UpiPaymentModal isOpen={isUpiOpen} onClose={() => setIsUpiOpen(false)} />
     </section>
   );
 }
