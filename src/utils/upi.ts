@@ -7,10 +7,23 @@ export interface UpiLinkOptions {
   includeAmount?: boolean;
 }
 
+const ALPHANUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
 export function generateOrderReference(): string {
   const stamp = Date.now().toString().slice(-6);
-  const rand = Math.floor(100 + Math.random() * 900);
-  return `MB${stamp}-${rand}`;
+  let suffix = '';
+  if (typeof globalThis.crypto?.getRandomValues === 'function') {
+    const buf = new Uint8Array(5);
+    globalThis.crypto.getRandomValues(buf);
+    for (let i = 0; i < buf.length; i++) {
+      suffix += ALPHANUM[buf[i] % ALPHANUM.length];
+    }
+  } else {
+    for (let i = 0; i < 5; i++) {
+      suffix += ALPHANUM[Math.floor(Math.random() * ALPHANUM.length)];
+    }
+  }
+  return `MB${stamp}-${suffix}`;
 }
 
 /**
