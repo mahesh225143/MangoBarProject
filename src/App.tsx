@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
+import { MangoRain } from './components/MangoRain';
 import { Navbar } from './components/Navbar';
 import { CartDrawer } from './components/CartDrawer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -12,6 +13,7 @@ export function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+        <MangoRain />
         <Navbar />
         <main>
           <Routes>
