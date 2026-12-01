@@ -37,7 +37,7 @@ export function Hero() {
             <img
               className="hero-photo"
               src={heroImg}
-              alt="Mango Bar stall with fresh mangoes and mango drinks"
+              alt="The Mango Bar stall with fresh mangoes and mango drinks"
             />
             <div className="float-tag tag-one">
               🥭 Mangoes on
