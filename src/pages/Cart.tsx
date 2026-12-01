@@ -16,7 +16,10 @@ import { UpiPaymentModal } from '../components/UpiPaymentModal';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { useCart } from '../hooks/useCart';
 import { formatCardPrice, formatCurrency } from '../utils/formatCurrency';
-import { buildCartCheckoutMessage, openWhatsApp } from '../utils/whatsapp';
+import {
+  buildCartCheckoutMessage,
+  sendOrderWithOptionalScreenshot,
+} from '../utils/whatsapp';
 
 export function Cart() {
   const {
@@ -34,6 +37,7 @@ export function Cart() {
   } = useCart();
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [waHint, setWaHint] = useState<string | null>(null);
   const [isUpiOpen, setIsUpiOpen] = useState(false);
 
   useEffect(() => {
@@ -44,6 +48,16 @@ export function Cart() {
   useEffect(() => {
     if (items.length > 0) setErrorMessage(null);
   }, [items.length]);
+
+  const handleWaOutcome = (outcome: 'shared' | 'copied_and_opened' | 'opened') => {
+    if (outcome === 'copied_and_opened') {
+      setWaHint(
+        'Screenshot copied to clipboard — press Ctrl+V (or Paste) inside the WhatsApp chat to attach it with your UTR.'
+      );
+    } else {
+      setWaHint(null);
+    }
+  };
 
   const validateDeliveryDetails = (): boolean => {
     const name = deliveryDetails.customerName.trim();
@@ -67,26 +81,30 @@ export function Cart() {
     return true;
   };
 
-  const handleWhatsAppCheckout = () => {
+  const handleWhatsAppCheckout = async () => {
     if (items.length === 0) {
       setErrorMessage('Your cart is empty. Add your favourite mango treats first!');
       return;
     }
     if (!validateDeliveryDetails()) return;
 
-    openWhatsApp(
-      buildCartCheckoutMessage(items, {
-        deliveryDetails,
-        ...(upiPayment?.status === 'done'
-          ? {
-              orderRef: upiPayment.orderRef,
-              upiPaid: true,
-              utr: upiPayment.utr,
-              hasScreenshot: upiPayment.hasScreenshot,
-            }
-          : {}),
-      })
+    const msg = buildCartCheckoutMessage(items, {
+      deliveryDetails,
+      ...(upiPayment?.status === 'done'
+        ? {
+            orderRef: upiPayment.orderRef,
+            upiPaid: true,
+            utr: upiPayment.utr,
+            hasScreenshot: upiPayment.hasScreenshot,
+            screenshotName: upiPayment.screenshotName,
+          }
+        : {}),
+    });
+    const outcome = await sendOrderWithOptionalScreenshot(
+      msg,
+      upiPayment?.status === 'done' ? upiPayment.screenshotFile : null
     );
+    handleWaOutcome(outcome);
   };
 
   const handleOpenUpi = () => {
@@ -430,6 +448,15 @@ export function Cart() {
                   </p>
                 )}
 
+                {waHint && (
+                  <p
+                    role="status"
+                    className="mt-4 rounded-xl border border-[#bde8ce] bg-[#ecfdf3] px-3 py-2 text-xs font-bold text-[#075b35]"
+                  >
+                    {waHint}
+                  </p>
+                )}
+
                 {/* Primary Checkout Option */}
                 <button
                   type="button"
@@ -473,7 +500,11 @@ export function Cart() {
         )}
       </div>
 
-      <UpiPaymentModal isOpen={isUpiOpen} onClose={() => setIsUpiOpen(false)} />
+      <UpiPaymentModal
+        isOpen={isUpiOpen}
+        onClose={() => setIsUpiOpen(false)}
+        onWhatsAppSent={handleWaOutcome}
+      />
     </section>
   );
 }

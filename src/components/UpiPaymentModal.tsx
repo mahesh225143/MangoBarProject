@@ -16,14 +16,18 @@ import { useCart } from '../hooks/useCart';
 import { formatCurrency } from '../utils/formatCurrency';
 import { generateQrMatrix } from '../utils/qrCode';
 import { buildUpiDeepLink, generateOrderReference } from '../utils/upi';
-import { buildCartCheckoutMessage, openWhatsApp } from '../utils/whatsapp';
+import {
+  buildCartCheckoutMessage,
+  sendOrderWithOptionalScreenshot,
+} from '../utils/whatsapp';
 
 interface UpiPaymentModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onWhatsAppSent?: (outcome: 'shared' | 'copied_and_opened' | 'opened') => void;
 }
 
-export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
+export function UpiPaymentModal({ isOpen, onClose, onWhatsAppSent }: UpiPaymentModalProps) {
   const {
     items,
     subtotal,
@@ -39,8 +43,11 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
   const [utr, setUtr] = useState('');
   const [copied, setCopied] = useState(false);
   const [appOpened, setAppOpened] = useState(false);
+  const [qrMode, setQrMode] = useState<'amount' | 'basic'>('amount');
   const [screenshotName, setScreenshotName] = useState<string | null>(null);
+  const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
+  const [proofError, setProofError] = useState<string | null>(null);
   const wasOpenRef = useRef(false);
 
   useEffect(() => {
@@ -51,16 +58,25 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
     if (upiPayment?.status === 'done') {
       setOrderRef(upiPayment.orderRef);
       setUtr(upiPayment.utr);
+      if (upiPayment.screenshotName) {
+        setScreenshotName(upiPayment.screenshotName);
+      }
+      if (upiPayment.screenshotFile) {
+        setScreenshotFile(upiPayment.screenshotFile);
+      }
     } else {
       setOrderRef(generateOrderReference());
       setUtr('');
       setAppOpened(false);
+      setQrMode('amount');
       setScreenshotName(null);
+      setScreenshotFile(null);
       setScreenshotUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return null;
       });
     }
+    setProofError(null);
     setCopied(false);
   }, [isOpen, upiPayment]);
 
@@ -85,8 +101,9 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
         amount: total,
         orderRef,
         note: `Mango Bar ${orderRef}`,
+        includeAmount: qrMode === 'amount',
       }),
-    [total, orderRef]
+    [total, orderRef, qrMode]
   );
 
   const qrMatrix = useMemo(() => {
@@ -113,42 +130,86 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
     if (!file) return;
     if (screenshotUrl) URL.revokeObjectURL(screenshotUrl);
     setScreenshotName(file.name);
+    setScreenshotFile(file);
     setScreenshotUrl(URL.createObjectURL(file));
+    setProofError(null);
     if (upiPayment?.status === 'done') {
       markUpiPaymentDone({
         orderRef: upiPayment.orderRef,
         utr: upiPayment.utr,
         amount: upiPayment.amount,
         hasScreenshot: true,
+        screenshotName: file.name,
+        screenshotFile: file,
       });
     }
   };
 
+  const validateProof = (): string | null => {
+    const cleanUtr = utr.trim();
+    const hasShot = Boolean(screenshotName);
+
+    if (!cleanUtr && !hasShot) {
+      return 'Please enter your UTR / Transaction ID and attach your payment screenshot.';
+    }
+    if (!cleanUtr) {
+      return 'Please enter your UTR / Transaction ID.';
+    }
+    if (cleanUtr.length < 6 || !/^[A-Za-z0-9\-]+$/.test(cleanUtr)) {
+      return 'Please enter a valid UTR / Transaction ID (at least 6 letters or digits).';
+    }
+    if (!hasShot) {
+      return 'Please attach your payment screenshot.';
+    }
+    return null;
+  };
+
   const handleMarkPaymentDone = () => {
+    const err = validateProof();
+    if (err) {
+      setProofError(err);
+      return;
+    }
+    setProofError(null);
     markUpiPaymentDone({
       orderRef,
-      utr,
+      utr: utr.trim(),
       amount: total,
-      hasScreenshot: Boolean(screenshotName),
+      hasScreenshot: true,
+      screenshotName: screenshotName ?? undefined,
+      screenshotFile,
     });
   };
 
-  const handleSendWhatsAppReceipt = () => {
-    openWhatsApp(
-      buildCartCheckoutMessage(items, {
-        orderRef: upiPayment?.orderRef ?? orderRef,
-        upiPaid: true,
-        utr: upiPayment?.utr ?? utr,
-        hasScreenshot: Boolean(screenshotName),
-        deliveryDetails,
-      })
-    );
+  const handleSendWhatsAppReceipt = async () => {
+    const activeUtr = (upiPayment?.utr ?? utr).trim();
+    const activeFile = upiPayment?.screenshotFile ?? screenshotFile;
+    const activeName = upiPayment?.screenshotName ?? screenshotName ?? undefined;
+    const hasShot = upiPayment?.hasScreenshot || Boolean(activeName);
+    if (!activeUtr || !hasShot) {
+      setProofError(
+        'Both UTR / Transaction ID and payment screenshot are required before sending.'
+      );
+      return;
+    }
+    const msg = buildCartCheckoutMessage(items, {
+      orderRef: upiPayment?.orderRef ?? orderRef,
+      upiPaid: true,
+      utr: activeUtr,
+      hasScreenshot: true,
+      screenshotName: activeName,
+      deliveryDetails,
+    });
+    const outcome = await sendOrderWithOptionalScreenshot(msg, activeFile);
+    onWhatsAppSent?.(outcome);
     onClose();
   };
 
   const qrSize = qrMatrix.length;
   const quietZone = 2;
   const viewBoxSize = qrSize + quietZone * 2;
+  const utrMissing = Boolean(proofError && utr.trim().length < 6);
+  const shotMissing = Boolean(proofError && !screenshotName);
 
   return (
     <div
@@ -242,47 +303,25 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
               Recorded at {upiPayment.paidAt} for {formatCurrency(upiPayment.amount)} to{' '}
               <span className="font-black">{SITE_CONFIG.upiId}</span>
             </p>
-            {upiPayment.utr && (
-              <p className="mt-1.5 inline-block rounded-full bg-white px-3 py-1 text-xs font-black text-[#075b35]">
-                UTR: {upiPayment.utr}
-              </p>
-            )}
+            <p className="mt-1.5 inline-block rounded-full bg-white px-3 py-1 text-xs font-black text-[#075b35]">
+              UTR: {upiPayment.utr}
+            </p>
 
-            {/* Optional Payment Screenshot Selector */}
-            <div className="mt-4 rounded-xl border border-[#bde8ce] bg-white p-3 text-left">
-              <label
-                htmlFor="upi-screenshot-input"
-                className="flex cursor-pointer items-center justify-between gap-2 text-xs font-black text-[#075b35]"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <ImagePlus className="h-4 w-4 text-[#16a45c]" aria-hidden="true" />
-                  {screenshotName ? 'Screenshot ready' : 'Select payment screenshot (optional)'}
-                </span>
-                <span className="rounded-full bg-[#fff0ae] px-2.5 py-1 text-[11px] font-black">
-                  Choose File
-                </span>
-              </label>
-              <input
-                id="upi-screenshot-input"
-                type="file"
-                accept="image/*"
-                onChange={handleScreenshotChange}
-                className="sr-only"
-              />
-              {screenshotUrl && (
-                <div className="mt-2.5 flex items-center gap-2.5">
-                  <img
-                    src={screenshotUrl}
-                    alt="Selected UPI payment screenshot preview"
-                    className="h-12 w-12 rounded-lg border border-[#e7d9a7] object-cover"
-                  />
-                  <div className="min-w-0 flex-1 text-[11px] font-bold text-[#526454]">
-                    <p className="truncate text-[#075b35]">{screenshotName}</p>
-                    <p>Attach this image when WhatsApp opens.</p>
-                  </div>
+            {screenshotUrl && (
+              <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#bde8ce] bg-white p-2.5 text-left">
+                <img
+                  src={screenshotUrl}
+                  alt="Attached UPI payment screenshot"
+                  className="h-12 w-12 rounded-lg border border-[#e7d9a7] object-cover"
+                />
+                <div className="min-w-0 flex-1 text-[11px] font-bold text-[#526454]">
+                  <p className="truncate text-[#075b35]">
+                    Screenshot: {upiPayment.screenshotName ?? screenshotName}
+                  </p>
+                  <p>Attach this image when WhatsApp opens.</p>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
 
             <button
               type="button"
@@ -298,13 +337,43 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
               onClick={resetUpiPayment}
               className="mt-2.5 cursor-pointer text-xs font-bold text-[#526454] underline underline-offset-2 hover:text-[#075b35]"
             >
-              Back to QR / Edit UTR
+              Back to QR / Edit UTR &amp; Screenshot
             </button>
           </div>
         ) : (
           <>
+            {/* QR Mode Switcher */}
+            <div
+              className="mt-3 grid grid-cols-2 gap-1.5 rounded-xl border border-[#f1d26b] bg-[#fff9e5] p-1 text-[11px] font-black"
+              role="group"
+              aria-label="UPI QR Mode"
+            >
+              <button
+                type="button"
+                onClick={() => setQrMode('amount')}
+                className={`cursor-pointer rounded-lg px-2 py-1.5 transition ${
+                  qrMode === 'amount'
+                    ? 'bg-[#075b35] text-white'
+                    : 'text-[#075b35] hover:bg-[#fff0ae]'
+                }`}
+              >
+                Amount QR ({formatCurrency(total)})
+              </button>
+              <button
+                type="button"
+                onClick={() => setQrMode('basic')}
+                className={`cursor-pointer rounded-lg px-2 py-1.5 transition ${
+                  qrMode === 'basic'
+                    ? 'bg-[#075b35] text-white'
+                    : 'text-[#075b35] hover:bg-[#fff0ae]'
+                }`}
+              >
+                Basic P2P QR (Any App)
+              </button>
+            </div>
+
             {/* QR Code */}
-            <div className="mt-4 flex flex-col items-center rounded-2xl border border-[#f2e4b7] bg-white p-4 text-center">
+            <div className="mt-3 flex flex-col items-center rounded-2xl border border-[#f2e4b7] bg-white p-4 text-center">
               {qrSize > 0 && (
                 <svg
                   viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
@@ -330,7 +399,9 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
                 </svg>
               )}
               <p className="mt-2 text-xs font-extrabold text-[#075b35]">
-                Scan with GPay, PhonePe, Paytm or any UPI app
+                {qrMode === 'amount'
+                  ? 'Scan inside GPay, PhonePe, Paytm or BHIM'
+                  : `Scan & enter ${formatCurrency(total)} manually in your UPI app`}
               </p>
 
               <div className="mt-2.5 flex items-center gap-2 rounded-full border border-[#f1d26b] bg-[#fff9e5] px-3 py-1.5 text-xs font-black text-[#075b35]">
@@ -359,53 +430,126 @@ export function UpiPaymentModal({ isOpen, onClose }: UpiPaymentModalProps) {
             <a
               href={upiLink}
               onClick={() => setAppOpened(true)}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#f0b51a] bg-[#fff0ae] px-5 py-3 text-sm font-black text-[#075b35] transition hover:bg-[#ffe48f]"
+              className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#f0b51a] bg-[#fff0ae] px-5 py-3 text-sm font-black text-[#075b35] transition hover:bg-[#ffe48f]"
             >
               <Smartphone className="h-4 w-4" aria-hidden="true" />
-              OPEN UPI APP TO PAY {formatCurrency(total)}
+              {qrMode === 'amount'
+                ? `OPEN UPI APP TO PAY ${formatCurrency(total)}`
+                : 'OPEN UPI APP (ENTER AMOUNT IN APP)'}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
 
+            <p className="mt-2 text-center text-[11px] font-semibold text-[#526454]">
+              {qrMode === 'amount'
+                ? 'App blocked the pre-filled amount? Switch to '
+                : 'Want the amount pre-filled automatically? Switch back to '}
+              <button
+                type="button"
+                onClick={() => setQrMode(qrMode === 'amount' ? 'basic' : 'amount')}
+                className="cursor-pointer font-black text-[#075b35] underline"
+              >
+                {qrMode === 'amount' ? 'Basic P2P QR' : 'Amount QR'}
+              </button>{' '}
+              or copy <strong>{SITE_CONFIG.upiId}</strong> and pay in your UPI app.
+            </p>
+
             {appOpened && (
               <p className="mt-2 rounded-xl bg-[#fff0ae] px-3 py-2 text-center text-xs font-bold text-[#075b35]">
-                Completed your UPI transfer? Enter UTR (optional) and click{' '}
-                <strong>Payment Done</strong> below.
+                Completed your UPI transfer? Enter your UTR ID and attach your payment
+                screenshot below.
               </p>
             )}
 
-            {/* Optional UTR + Manual Confirmation Trigger */}
-            <div className="mt-4">
+            {/* Required UTR Input */}
+            <div className="mt-3.5">
               <label
                 htmlFor="upi-utr-input"
                 className="block text-xs font-extrabold text-[#173b27]"
               >
-                UTR / Transaction Reference (optional after paying)
+                UTR / Transaction Reference <span className="text-[#dc2626]">*</span>
               </label>
               <input
                 id="upi-utr-input"
                 type="text"
                 inputMode="numeric"
+                required
+                aria-invalid={utrMissing}
                 placeholder="e.g. 412345678901"
                 value={utr}
-                onChange={(e) => setUtr(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#e7d9a7] bg-white px-3 py-2.5 text-sm font-bold text-[#173b27]"
+                onChange={(e) => {
+                  setUtr(e.target.value);
+                  if (proofError) setProofError(null);
+                }}
+                className={`mt-1 w-full rounded-xl border bg-white px-3 py-2.5 text-sm font-bold text-[#173b27] ${
+                  utrMissing ? 'border-[#dc2626]' : 'border-[#e7d9a7]'
+                }`}
               />
             </div>
+
+            {/* Required Payment Screenshot Attachment */}
+            <div
+              className={`mt-3 rounded-xl border bg-white p-3 ${
+                shotMissing ? 'border-[#dc2626]' : 'border-[#e7d9a7]'
+              }`}
+            >
+              <label
+                htmlFor="upi-screenshot-input"
+                className="flex cursor-pointer items-center justify-between gap-2 text-xs font-extrabold text-[#173b27]"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <ImagePlus className="h-4 w-4 text-[#16a45c]" aria-hidden="true" />
+                  <span>
+                    Payment Screenshot <span className="text-[#dc2626]">*</span>
+                  </span>
+                </span>
+                <span className="rounded-full bg-[#fff0ae] px-2.5 py-1 text-[11px] font-black text-[#075b35]">
+                  {screenshotName ? 'Change File' : 'Attach Screenshot'}
+                </span>
+              </label>
+              <input
+                id="upi-screenshot-input"
+                type="file"
+                accept="image/*"
+                required
+                onChange={handleScreenshotChange}
+                className="sr-only"
+              />
+              {screenshotUrl ? (
+                <div className="mt-2.5 flex items-center gap-2.5">
+                  <img
+                    src={screenshotUrl}
+                    alt="Selected UPI payment screenshot preview"
+                    className="h-12 w-12 rounded-lg border border-[#e7d9a7] object-cover"
+                  />
+                  <div className="min-w-0 flex-1 text-[11px] font-bold text-[#526454]">
+                    <p className="truncate text-[#075b35]">{screenshotName}</p>
+                    <p>Attached — remember to send it in WhatsApp too.</p>
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-1.5 text-[11px] font-semibold text-[#526454]">
+                  Attach a screenshot of your UPI payment confirmation.
+                </p>
+              )}
+            </div>
+
+            {proofError && (
+              <p
+                role="alert"
+                className="mt-3 rounded-xl bg-[#fee2e2] px-3 py-2 text-xs font-extrabold text-[#b91c1c]"
+              >
+                {proofError}
+              </p>
+            )}
 
             <button
               type="button"
               onClick={handleMarkPaymentDone}
-              className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16a45c] px-5 py-3.5 text-sm font-black text-white shadow-md transition hover:bg-[#13834c]"
+              className="mt-3.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16a45c] px-5 py-3.5 text-sm font-black text-white shadow-md transition hover:bg-[#13834c]"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               PAYMENT DONE ✓
             </button>
-
-            <p className="mt-3 text-center text-[11px] font-semibold text-[#526454]">
-              Direct UPI credits straight to <strong>{SITE_CONFIG.upiId}</strong>. Without a
-              backend bank webhook, tap <strong>Payment Done</strong> after paying and share
-              your payment screenshot in WhatsApp.
-            </p>
           </>
         )}
       </div>

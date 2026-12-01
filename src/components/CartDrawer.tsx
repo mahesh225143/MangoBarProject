@@ -15,7 +15,10 @@ import {
 import { useCart } from '../hooks/useCart';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { formatCurrency } from '../utils/formatCurrency';
-import { buildCartCheckoutMessage, openWhatsApp } from '../utils/whatsapp';
+import {
+  buildCartCheckoutMessage,
+  sendOrderWithOptionalScreenshot,
+} from '../utils/whatsapp';
 import { UpiPaymentModal } from './UpiPaymentModal';
 
 export function CartDrawer() {
@@ -49,23 +52,26 @@ export function CartDrawer() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isDrawerOpen, isUpiOpen, closeDrawer]);
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (items.length === 0) {
       setCheckoutError('Please add at least one Mango Bar treat before checking out.');
       return;
     }
-    openWhatsApp(
-      buildCartCheckoutMessage(items, {
-        deliveryDetails,
-        ...(upiPayment?.status === 'done'
-          ? {
-              orderRef: upiPayment.orderRef,
-              upiPaid: true,
-              utr: upiPayment.utr,
-              hasScreenshot: upiPayment.hasScreenshot,
-            }
-          : {}),
-      })
+    const msg = buildCartCheckoutMessage(items, {
+      deliveryDetails,
+      ...(upiPayment?.status === 'done'
+        ? {
+            orderRef: upiPayment.orderRef,
+            upiPaid: true,
+            utr: upiPayment.utr,
+            hasScreenshot: upiPayment.hasScreenshot,
+            screenshotName: upiPayment.screenshotName,
+          }
+        : {}),
+    });
+    await sendOrderWithOptionalScreenshot(
+      msg,
+      upiPayment?.status === 'done' ? upiPayment.screenshotFile : null
     );
   };
 

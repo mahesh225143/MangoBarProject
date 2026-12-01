@@ -1,9 +1,10 @@
 import { SITE_CONFIG } from '../data/siteConfig';
 
 export interface UpiLinkOptions {
-  amount: number;
-  orderRef: string;
+  amount?: number;
+  orderRef?: string;
   note?: string;
+  includeAmount?: boolean;
 }
 
 export function generateOrderReference(): string {
@@ -12,14 +13,34 @@ export function generateOrderReference(): string {
   return `MB${stamp}-${rand}`;
 }
 
-export function buildUpiDeepLink({ amount, orderRef, note }: UpiLinkOptions): string {
-  const params = new URLSearchParams({
-    pa: SITE_CONFIG.upiId,
-    pn: SITE_CONFIG.upiPayeeName,
-    tr: orderRef,
-    tn: note ?? `Mango Bar Order ${orderRef}`,
-    am: amount.toFixed(2),
-    cu: 'INR',
-  });
-  return `upi://pay?${params.toString()}`;
+/**
+ * Builds an NPCI-compatible UPI deep link for a personal/P2P VPA.
+ * Avoids `tr` (merchant-only parameter that triggers PSP risk blocks on personal VPAs)
+ * and uses `%20` encoding instead of `+` while keeping `@` unescaped in `pa`.
+ */
+export function buildUpiDeepLink({
+  amount,
+  orderRef,
+  note,
+  includeAmount = true,
+}: UpiLinkOptions): string {
+  const parts: string[] = [
+    `pa=${SITE_CONFIG.upiId}`,
+    `pn=${encodeURIComponent(SITE_CONFIG.upiPayeeName)}`,
+  ];
+
+  if (includeAmount && typeof amount === 'number' && amount > 0) {
+    parts.push(`am=${amount.toFixed(2)}`);
+  }
+
+  parts.push('cu=INR');
+
+  if (includeAmount && (note || orderRef)) {
+    const cleanNote = (note ?? `Mango Bar ${orderRef ?? ''}`).trim();
+    if (cleanNote) {
+      parts.push(`tn=${encodeURIComponent(cleanNote)}`);
+    }
+  }
+
+  return `upi://pay?${parts.join('&')}`;
 }

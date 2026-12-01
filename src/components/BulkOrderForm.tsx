@@ -146,8 +146,8 @@ export function BulkOrderForm() {
               if (formError) setFormError(null);
             }}
           />
-          <label className="sr-only" htmlFor="bevent">
-            Event type
+          <label htmlFor="bevent" className="text-xs font-extrabold text-[#173b27]">
+            Event
           </label>
           <select
             id="bevent"
@@ -161,7 +161,7 @@ export function BulkOrderForm() {
               </option>
             ))}
           </select>
-          <label htmlFor="bdate" className="text-xs font-extrabold text-[#526454]">
+          <label htmlFor="bdate" className="text-xs font-extrabold text-[#173b27]">
             Preferred Event Date
           </label>
           <input
@@ -171,7 +171,7 @@ export function BulkOrderForm() {
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
           />
-          <label className="sr-only" htmlFor="bguests">
+          <label htmlFor="bguests" className="text-xs font-extrabold text-[#173b27]">
             Number of guests
           </label>
           <input
@@ -183,12 +183,12 @@ export function BulkOrderForm() {
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
           />
-          <label className="sr-only" htmlFor="bnotes">
-            Drinks, quantities or custom ideas
+          <label htmlFor="bnotes" className="text-xs font-extrabold text-[#173b27]">
+            Description
           </label>
           <textarea
             id="bnotes"
-            aria-label="Drinks, quantities or custom ideas"
+            aria-label="Description"
             placeholder="Drinks, quantities or custom ideas..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}

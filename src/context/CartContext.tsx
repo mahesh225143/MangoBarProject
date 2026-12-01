@@ -12,7 +12,9 @@ export interface UpiPaymentRecord {
   orderRef: string;
   utr: string;
   amount: number;
-  hasScreenshot?: boolean;
+  hasScreenshot: boolean;
+  screenshotName?: string;
+  screenshotFile?: File | null;
   paidAt: string;
 }
 
@@ -58,7 +60,9 @@ export interface CartContextValue {
     orderRef: string;
     utr: string;
     amount: number;
-    hasScreenshot?: boolean;
+    hasScreenshot: boolean;
+    screenshotName?: string;
+    screenshotFile?: File | null;
   }) => void;
   resetUpiPayment: () => void;
 }
@@ -181,11 +185,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       utr,
       amount,
       hasScreenshot,
+      screenshotName,
+      screenshotFile,
     }: {
       orderRef: string;
       utr: string;
       amount: number;
-      hasScreenshot?: boolean;
+      hasScreenshot: boolean;
+      screenshotName?: string;
+      screenshotFile?: File | null;
     }) => {
       setUpiPayment({
         status: 'done',
@@ -193,6 +201,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         utr: utr.trim(),
         amount,
         hasScreenshot,
+        screenshotName,
+        screenshotFile: screenshotFile ?? null,
         paidAt: new Date().toLocaleTimeString('en-IN', {
           hour: '2-digit',
           minute: '2-digit',

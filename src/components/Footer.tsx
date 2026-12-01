@@ -7,6 +7,9 @@ export function Footer() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const quickLinkClass =
+    'inline-block underline decoration-[#ffcb2e]/55 decoration-[1.5px] underline-offset-4 transition hover:text-[#ffcb2e] hover:decoration-[#ffcb2e]';
+
   const handleSectionLink = (hash: string) => {
     if (location.pathname === '/') {
       const target = document.querySelector(hash);
@@ -60,18 +63,18 @@ export function Footer() {
                     e.preventDefault();
                     handleSectionLink('#home');
                   }}
-                  className="transition hover:text-[#ffcb2e]"
+                  className={quickLinkClass}
                 >
                   Home
                 </a>
               </li>
               <li>
-                <Link to="/menu" className="transition hover:text-[#ffcb2e]">
+                <Link to="/menu" className={quickLinkClass}>
                   Menu
                 </Link>
               </li>
               <li>
-                <Link to="/cart" className="transition hover:text-[#ffcb2e]">
+                <Link to="/cart" className={quickLinkClass}>
                   Your Cart
                 </Link>
               </li>
@@ -82,7 +85,7 @@ export function Footer() {
                     e.preventDefault();
                     handleSectionLink('#story');
                   }}
-                  className="transition hover:text-[#ffcb2e]"
+                  className={quickLinkClass}
                 >
                   About Us
                 </a>
@@ -94,7 +97,7 @@ export function Footer() {
                     e.preventDefault();
                     handleSectionLink('#bulk');
                   }}
-                  className="transition hover:text-[#ffcb2e]"
+                  className={quickLinkClass}
                 >
                   Contact
                 </a>

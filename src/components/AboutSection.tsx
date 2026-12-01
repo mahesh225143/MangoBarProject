@@ -16,12 +16,97 @@ export function AboutSection() {
             centre stage—we focus on farm-sourced mangoes and hygienic preparation to bring you
             a delicious mango experience in every serving.
           </p>
+
           <div className="story-flow" aria-label="Our mango process flow">
-            <span className="badge flow-step">🥭 Farm-sourced mangoes</span>
-            <span className="flow-arrow" aria-hidden="true">→</span>
-            <span className="badge flow-step">✨ Hygienically prepared</span>
-            <span className="flow-arrow" aria-hidden="true">→</span>
-            <span className="badge flow-step">❤️ Made for mango lovers</span>
+            <span className="flow-step flow-step-1">
+              <span aria-hidden="true">🥭</span> Farm-sourced mangoes
+            </span>
+
+            <svg
+              className="flow-arrow-h"
+              viewBox="0 0 36 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 8H32M32 8L26 3M32 8L26 13"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <svg
+              className="flow-u-arc flow-u-right"
+              viewBox="0 0 36 80"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M 2 16 C 32 16, 32 64, 4 64"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+              <path
+                d="M 10 59 L 3 64 L 10 69"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+
+            <span className="flow-step flow-step-2">
+              <span aria-hidden="true">✨</span> Hygienically prepared
+            </span>
+
+            <svg
+              className="flow-arrow-h"
+              viewBox="0 0 36 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 8H32M32 8L26 3M32 8L26 13"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <svg
+              className="flow-u-arc flow-u-left"
+              viewBox="0 0 36 80"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M 34 16 C 4 16, 4 64, 32 64"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+              <path
+                d="M 26 59 L 33 64 L 26 69"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+
+            <span className="flow-step flow-step-3">
+              <span aria-hidden="true">❤️</span> Made for mango lovers
+            </span>
           </div>
         </div>
 
