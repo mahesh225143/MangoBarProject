@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,7 @@ import { UpiPaymentModal } from '../components/UpiPaymentModal';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { useCart } from '../hooks/useCart';
 import { formatCardPrice, formatCurrency } from '../utils/formatCurrency';
+import { createBackendPayment } from '../utils/paymentApi';
 import {
   buildCartCheckoutMessage,
   sendOrderWithOptionalScreenshot,
@@ -36,9 +37,11 @@ export function Cart() {
     clearCart,
   } = useCart();
 
+  const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [waHint, setWaHint] = useState<string | null>(null);
   const [isUpiOpen, setIsUpiOpen] = useState(false);
+  const [isCreatingGatewayOrder, setIsCreatingGatewayOrder] = useState(false);
 
   useEffect(() => {
     document.title = 'Your Cart | MANGO BAR';
@@ -107,13 +110,27 @@ export function Cart() {
     handleWaOutcome(outcome);
   };
 
-  const handleOpenUpi = () => {
+  const handleOpenUpi = async () => {
     if (items.length === 0) {
       setErrorMessage('Your cart is empty. Add your favourite mango treats first!');
       return;
     }
     if (!validateDeliveryDetails()) return;
-    setIsUpiOpen(true);
+
+    setIsCreatingGatewayOrder(true);
+    try {
+      const order = await createBackendPayment(items, deliveryDetails);
+      if (order.mode === 'youpi_live' && order.checkoutUrl) {
+        window.location.assign(order.checkoutUrl);
+        return;
+      }
+      navigate(`/youpi-checkout/${encodeURIComponent(order.orderId)}`);
+    } catch {
+      // Fallback to pure-frontend UPI QR modal if backend server is unreachable
+      setIsUpiOpen(true);
+    } finally {
+      setIsCreatingGatewayOrder(false);
+    }
   };
 
   return (
@@ -469,16 +486,22 @@ export function Cart() {
                     : 'ORDER ON WHATSAPP ↗'}
                 </button>
 
-                {/* Secondary Checkout Option: Direct UPI */}
+                {/* Secondary Checkout Option: YouPI-PG / Direct UPI */}
                 <button
                   type="button"
+                  disabled={isCreatingGatewayOrder}
                   onClick={handleOpenUpi}
-                  className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#075b35] bg-white px-6 py-3.5 text-xs font-black text-[#075b35] transition hover:bg-[#fff0ae]"
+                  className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#075b35] bg-white px-6 py-3.5 text-xs font-black text-[#075b35] transition hover:bg-[#fff0ae] disabled:opacity-60"
                 >
                   {upiPayment?.status === 'done' ? (
                     <>
                       <CheckCircle2 className="h-4 w-4 text-[#16a45c]" aria-hidden="true" />
                       PAYMENT DONE ✓ (VIEW UPI RECEIPT)
+                    </>
+                  ) : isCreatingGatewayOrder ? (
+                    <>
+                      <QrCode className="h-4 w-4" aria-hidden="true" />
+                      CONNECTING TO YOUPI GATEWAY...
                     </>
                   ) : (
                     <>

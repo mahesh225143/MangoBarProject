@@ -147,11 +147,11 @@ export function BulkOrderForm() {
             }}
           />
           <label htmlFor="bevent" className="text-xs font-extrabold text-[#173b27]">
-            Event
+            Event Name
           </label>
           <select
             id="bevent"
-            aria-label="Event type"
+            aria-label="Event Name"
             value={eventType}
             onChange={(e) => setEventType(e.target.value)}
           >
