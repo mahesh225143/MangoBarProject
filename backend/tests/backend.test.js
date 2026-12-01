@@ -144,3 +144,157 @@ test('rejects webhook with mismatched amountPaise (409 ORDER_AMOUNT_MISMATCH)', 
     await srv.close();
   }
 });
+
+test('registers with First/Last Name + OTP, logs in via OTP, rejects bad OTP, and syncs Excel .xlsx ledger', async () => {
+  const srv = await startTestServer();
+  try {
+    // Unauthenticated /api/auth/me -> 401
+    const unauthRes = await fetch(`${srv.baseUrl}/api/auth/me`);
+    assert.equal(unauthRes.status, 401);
+
+    // Login OTP for unregistered user -> 404
+    const missingLoginOtp = await fetch(`${srv.baseUrl}/api/auth/request-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'login', identifier: 'riya@example.com' }),
+    });
+    assert.equal(missingLoginOtp.status, 404);
+
+    // Request Sign Up OTP with First Name, Last Name, Mobile Number & Email
+    const reqRegOtp = await fetch(`${srv.baseUrl}/api/auth/request-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'register',
+        firstName: 'Riya',
+        lastName: 'Verma',
+        phoneNumber: '+91 9876501234',
+        email: 'Riya@Example.com',
+      }),
+    });
+    assert.equal(reqRegOtp.status, 200);
+    const otpPayload = await reqRegOtp.json();
+    assert.match(otpPayload.demoOtp, /^\d{6}$/);
+
+    // Wrong OTP -> 401
+    const badVerify = await fetch(`${srv.baseUrl}/api/auth/verify-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        identifier: '9876501234',
+        code: otpPayload.demoOtp === '000000' ? '111111' : '000000',
+      }),
+    });
+    assert.equal(badVerify.status, 401);
+
+    // Correct OTP verifies and creates account
+    const regVerifyRes = await fetch(`${srv.baseUrl}/api/auth/verify-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        identifier: '9876501234',
+        code: otpPayload.demoOtp,
+      }),
+    });
+    assert.equal(regVerifyRes.status, 200);
+    const regData = await regVerifyRes.json();
+    assert.equal(regData.user.firstName, 'Riya');
+    assert.equal(regData.user.lastName, 'Verma');
+    assert.equal(regData.user.fullName, 'Riya Verma');
+    assert.equal(regData.user.phoneNumber, '9876501234');
+    assert.equal(regData.user.email, 'riya@example.com');
+    assert.ok(regData.token);
+
+    // Duplicate email / phone registration OTP -> 409
+    const dupRegOtp = await fetch(`${srv.baseUrl}/api/auth/request-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'register',
+        firstName: 'Riya',
+        lastName: 'Duplicate',
+        phoneNumber: '9999900000',
+        email: 'riya@example.com',
+      }),
+    });
+    assert.equal(dupRegOtp.status, 409);
+
+    // Returning customer OTP login using Email Address
+    const reqLoginOtp = await fetch(`${srv.baseUrl}/api/auth/request-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'login', identifier: 'riya@example.com' }),
+    });
+    assert.equal(reqLoginOtp.status, 200);
+    const loginOtpData = await reqLoginOtp.json();
+
+    const loginRes = await fetch(`${srv.baseUrl}/api/auth/verify-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: 'riya@example.com', code: loginOtpData.demoOtp }),
+    });
+    assert.equal(loginRes.status, 200);
+    const loginData = await loginRes.json();
+
+    // Authenticated /api/auth/me -> 200
+    const meRes = await fetch(`${srv.baseUrl}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${loginData.token}` },
+    });
+    assert.equal(meRes.status, 200);
+    const meData = await meRes.json();
+    assert.equal(meData.user.fullName, 'Riya Verma');
+
+    // Create WhatsApp order logged to backend & Excel
+    const waRes = await fetch(`${srv.baseUrl}/api/orders/whatsapp`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${loginData.token}`,
+      },
+      body: JSON.stringify({
+        items: [{ id: 'mania', name: 'Mango Mania', price: 69, quantity: 1 }],
+        deliveryDetails: {
+          customerName: 'Riya Verma',
+          phoneNumber: '9876501234',
+          address: 'Banjara Hills Road 12, Hyderabad',
+        },
+      }),
+    });
+    assert.equal(waRes.status, 201);
+
+    // Verify orders API & live .xlsx export
+    const ordersRes = await fetch(`${srv.baseUrl}/api/orders`);
+    assert.equal(ordersRes.status, 200);
+    const ordersData = await ordersRes.json();
+    assert.equal(ordersData.count, 1);
+    assert.equal(ordersData.orders[0].deliveryDetails.customerName, 'Riya Verma');
+    assert.equal(ordersData.orders[0].paymentMethod, 'WHATSAPP');
+
+    const exportRes = await fetch(`${srv.baseUrl}/api/orders/export`);
+    assert.equal(exportRes.status, 200);
+    assert.equal(
+      exportRes.headers.get('content-type'),
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    );
+    const xlsxBytes = Buffer.from(await exportRes.arrayBuffer());
+    assert.equal(xlsxBytes[0], 0x50);
+    assert.equal(xlsxBytes[1], 0x4b);
+    assert.equal(xlsxBytes[2], 0x03);
+    assert.equal(xlsxBytes[3], 0x04);
+    assert.ok(xlsxBytes.includes(Buffer.from('xl/worksheets/sheet1.xml')));
+    assert.ok(xlsxBytes.includes(Buffer.from('xl/worksheets/sheet2.xml')));
+
+    // Logout invalidates token
+    const logoutRes = await fetch(`${srv.baseUrl}/api/auth/logout`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${loginData.token}` },
+    });
+    assert.equal(logoutRes.status, 200);
+    const afterLogoutMe = await fetch(`${srv.baseUrl}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${loginData.token}` },
+    });
+    assert.equal(afterLogoutMe.status, 401);
+  } finally {
+    await srv.close();
+  }
+});

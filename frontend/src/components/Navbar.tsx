@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { LogOut, Menu, User, X } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../hooks/useCart';
 
 export function Navbar() {
+  const { user, logout } = useAuth();
   const { totalItems, openDrawer } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -65,6 +67,31 @@ export function Navbar() {
           </nav>
 
           <div className="nav-actions">
+            {user ? (
+              <div className="hidden items-center gap-1.5 sm:flex">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#f1d26b] bg-[#fff8df] px-3 py-1.5 text-xs font-black text-[#075b35]">
+                  <User size={13} aria-hidden="true" />
+                  {user.fullName.split(' ')[0]}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void logout()}
+                  title="Log out"
+                  aria-label="Log out"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#f1d26b] bg-[#fff8df] text-[#075b35] hover:bg-[#ffe9a3]"
+                >
+                  <LogOut size={14} aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="hidden items-center gap-1 rounded-full border-2 border-[#075b35] bg-white px-3.5 py-1.5 text-xs font-black text-[#075b35] transition hover:bg-[#fff8df] sm:inline-flex"
+              >
+                <User size={13} aria-hidden="true" />
+                Login
+              </Link>
+            )}
             <button type="button" className="cart-pill" onClick={handleGoToCart}>
               🛒 Cart <span id="navCount">{totalItems}</span>
             </button>
@@ -94,6 +121,27 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
+            {user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  void logout();
+                }}
+                className="mt-1 flex items-center justify-between rounded-xl bg-[#fff3c7] px-3.5 py-2.5 text-left text-sm font-black text-[#075b35]"
+              >
+                <span>👤 {user.fullName}</span>
+                <span className="text-xs text-[#f15a24]">Logout</span>
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                onClick={() => setMobileOpen(false)}
+                className="mt-1 rounded-xl bg-[#075b35] px-3.5 py-2.5 text-center text-sm font-black text-white"
+              >
+                Customer Login / Sign Up
+              </Link>
+            )}
           </nav>
         )}
       </header>

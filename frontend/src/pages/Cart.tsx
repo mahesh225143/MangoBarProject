@@ -4,6 +4,8 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  LocateFixed,
+  LogIn,
   MapPin,
   MessageCircle,
   Minus,
@@ -13,16 +15,22 @@ import {
   Trash2,
 } from 'lucide-react';
 import { UpiPaymentModal } from '../components/UpiPaymentModal';
+import { useAuth } from '../context/AuthContext';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { useCart } from '../hooks/useCart';
 import { formatCardPrice, formatCurrency } from '../utils/formatCurrency';
-import { createBackendPayment } from '../utils/paymentApi';
+import {
+  createBackendPayment,
+  logWhatsAppOrder,
+  reverseGeocodeCoords,
+} from '../utils/paymentApi';
 import {
   buildCartCheckoutMessage,
   sendOrderWithOptionalScreenshot,
 } from '../utils/whatsapp';
 
 export function Cart() {
+  const { user } = useAuth();
   const {
     items,
     totalItems,
@@ -42,6 +50,9 @@ export function Cart() {
   const [waHint, setWaHint] = useState<string | null>(null);
   const [isUpiOpen, setIsUpiOpen] = useState(false);
   const [isCreatingGatewayOrder, setIsCreatingGatewayOrder] = useState(false);
+  const [showLocationPrompt, setShowLocationPrompt] = useState(false);
+  const [isLocating, setIsLocating] = useState(false);
+  const [locationHint, setLocationHint] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = 'Your Cart | MANGO BAR';
@@ -49,8 +60,60 @@ export function Cart() {
   }, []);
 
   useEffect(() => {
+    if (!user) return;
+    setDeliveryDetails((prev) => ({
+      ...prev,
+      customerName: prev.customerName.trim() ? prev.customerName : user.fullName,
+      phoneNumber: prev.phoneNumber.trim() ? prev.phoneNumber : user.phoneNumber,
+    }));
+  }, [user, setDeliveryDetails]);
+
+  useEffect(() => {
     if (items.length > 0) setErrorMessage(null);
   }, [items.length]);
+
+  const handleAllowGpsLocation = () => {
+    setShowLocationPrompt(false);
+    setErrorMessage(null);
+    if (!('geolocation' in navigator)) {
+      setLocationHint('GPS location is not supported in this browser. Please enter your address manually.');
+      return;
+    }
+
+    setIsLocating(true);
+    setLocationHint('Fetching your current location...');
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        try {
+          const geo = await reverseGeocodeCoords(latitude, longitude);
+          setDeliveryDetails((prev) => ({
+            ...prev,
+            address: geo.address,
+            landmark: prev.landmark.trim() ? prev.landmark : geo.landmark || prev.landmark,
+          }));
+          setLocationHint('Location added — please verify or add your Flat / House / Room No. below.');
+        } catch {
+          setDeliveryDetails((prev) => ({
+            ...prev,
+            address: `GPS Coordinates: ${latitude.toFixed(5)}, ${longitude.toFixed(5)}`,
+          }));
+          setLocationHint('GPS coordinates captured — please add street/building details below.');
+        } finally {
+          setIsLocating(false);
+        }
+      },
+      (geoErr) => {
+        setIsLocating(false);
+        setLocationHint(
+          geoErr.code === geoErr.PERMISSION_DENIED
+            ? 'Location permission was declined. Please enter your delivery address manually.'
+            : 'Unable to fetch GPS location right now. Please enter your delivery address manually.'
+        );
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
 
   const handleWaOutcome = (outcome: 'shared' | 'copied_and_opened' | 'opened') => {
     if (outcome === 'copied_and_opened') {
@@ -89,7 +152,28 @@ export function Cart() {
       setErrorMessage('Your cart is empty. Add your favourite mango treats first!');
       return;
     }
+    if (!user) {
+      setErrorMessage('Please log in as a customer before placing your order.');
+      navigate('/login?redirect=/cart');
+      return;
+    }
     if (!validateDeliveryDetails()) return;
+
+    try {
+      await logWhatsAppOrder(
+        items,
+        deliveryDetails,
+        upiPayment?.status === 'done'
+          ? {
+              orderRef: upiPayment.orderRef,
+              upiPaid: true,
+              utr: upiPayment.utr,
+            }
+          : undefined
+      );
+    } catch {
+      // Do not block WhatsApp checkout if backend Excel sync is offline
+    }
 
     const msg = buildCartCheckoutMessage(items, {
       deliveryDetails,
@@ -113,6 +197,11 @@ export function Cart() {
   const handleOpenUpi = async () => {
     if (items.length === 0) {
       setErrorMessage('Your cart is empty. Add your favourite mango treats first!');
+      return;
+    }
+    if (!user) {
+      setErrorMessage('Please log in as a customer before paying.');
+      navigate('/login?redirect=/cart');
       return;
     }
     if (!validateDeliveryDetails()) return;
@@ -259,6 +348,27 @@ export function Cart() {
                 );
               })}
 
+              {/* Customer Login Gate */}
+              {!user && (
+                <div className="card-shadow flex flex-wrap items-center justify-between gap-3 rounded-[22px] border-2 border-[#f15a24]/30 bg-[#fff9e5] p-4">
+                  <div>
+                    <p className="font-display text-base font-black text-[#075b35]">
+                      CUSTOMER LOGIN REQUIRED
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold text-[#526454]">
+                      Please sign in or create an account first to place your order.
+                    </p>
+                  </div>
+                  <Link
+                    to="/login?redirect=/cart"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#075b35] px-4 py-2.5 text-xs font-black text-white shadow transition hover:bg-[#097243]"
+                  >
+                    <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+                    LOGIN / SIGN UP
+                  </Link>
+                </div>
+              )}
+
               {/* Delivery Details Form (Swiggy / Zomato style) */}
               <div className="card-shadow rounded-[22px] border border-[#f2e4b7] bg-[#fffdf6] p-5">
                 <div className="flex items-center gap-2.5 border-b border-[#f1d26b] pb-3.5">
@@ -324,13 +434,59 @@ export function Cart() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label
-                      htmlFor="cart-address"
-                      className="block text-xs font-extrabold text-[#173b27]"
-                    >
-                      Complete Delivery Address (House/Flat, Building, Street){' '}
-                      <span className="text-[#dc2626]">*</span>
-                    </label>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label
+                        htmlFor="cart-address"
+                        className="block text-xs font-extrabold text-[#173b27]"
+                      >
+                        Complete Delivery Address (House/Flat, Building, Street){' '}
+                        <span className="text-[#dc2626]">*</span>
+                      </label>
+                      <button
+                        type="button"
+                        disabled={isLocating}
+                        onClick={() => setShowLocationPrompt(true)}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#075b35]/30 bg-[#ecfdf3] px-3 py-1 text-[11px] font-black text-[#075b35] transition hover:bg-[#d1fae5] disabled:opacity-60"
+                      >
+                        <LocateFixed className="h-3 w-3" aria-hidden="true" />
+                        {isLocating ? 'Detecting Location...' : 'Auto-fill with Location'}
+                      </button>
+                    </div>
+
+                    {showLocationPrompt && (
+                      <div
+                        role="dialog"
+                        aria-label="Allow GPS location permission"
+                        className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#f1d26b] bg-[#fff8df] p-3 text-xs"
+                      >
+                        <p className="font-bold text-[#173b27]">
+                          Allow Mango Bar to capture your GPS coordinates to auto-fill your delivery address?
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleAllowGpsLocation}
+                            className="cursor-pointer rounded-full bg-[#075b35] px-3.5 py-1.5 text-[11px] font-black text-white hover:bg-[#097243]"
+                          >
+                            Allow Location
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setShowLocationPrompt(false)}
+                            className="cursor-pointer rounded-full border border-[#e7d9a7] bg-white px-3 py-1.5 text-[11px] font-bold text-[#526454] hover:bg-[#fff3c7]"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {locationHint && (
+                      <p className="mt-1.5 text-[11px] font-bold text-[#075b35]">
+                        {locationHint}
+                      </p>
+                    )}
+
                     <textarea
                       id="cart-address"
                       rows={2}
